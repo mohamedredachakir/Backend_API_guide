@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Glossary | Darija Laravel API Docs</title>
+    <link rel="stylesheet" href="../assets/css/main.css" />
+    <link rel="stylesheet" href="../assets/css/sidebar.css" />
+    <link rel="stylesheet" href="../assets/css/content.css" />
+    <link rel="stylesheet" href="../assets/css/code.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar" data-sidebar>
+        <div class="brand">
+          <p class="brand-title">Darija Laravel API Docs</p>
+          <p class="brand-sub">قاموس كامل ديال المصطلحات التقنية اللي خاصك</p>
+          <span class="badge">Must Know Terms</span>
+        </div>
+        <div class="search-wrap"><input class="search-input" data-nav-search type="search" placeholder="qelleb 3la term..." /></div>
+        <nav>
+          <ul class="nav-list">
+            <li data-search-text="landing"><a class="nav-link" href="../index.html"><span>🏠 Landing</span><span class="level-badge level-beginner">مبتدئ</span></a></li>
+            <li data-search-text="teacher masterclass full course"><a class="nav-link" href="teacher-course.html"><span>🎓 Teacher Course</span><span class="level-badge level-beginner">Path</span></a></li>
+            <li data-search-text="real experience production chapters"><a class="nav-link" href="real-experience.html"><span>🧠 Real Experience</span><span class="level-badge level-mid">Deep</span></a></li>
+            <li data-search-text="intro"><a class="nav-link" href="intro.html"><span>📖 Intro API</span><span class="level-badge level-beginner">مبتدئ</span></a></li>
+            <li data-search-text="setup"><a class="nav-link" href="setup.html"><span>⚙️ Setup</span><span class="level-badge level-beginner">مبتدئ</span></a></li>
+            <li data-search-text="structure"><a class="nav-link" href="structure.html"><span>🏗️ Structure</span><span class="level-badge level-beginner">مبتدئ</span></a></li>
+            <li data-search-text="routing"><a class="nav-link" href="routing.html"><span>🛣️ Routing</span><span class="level-badge level-beginner">مبتدئ</span></a></li>
+            <li data-search-text="controllers"><a class="nav-link" href="controllers.html"><span>🎛️ Controllers</span><span class="level-badge level-mid">متوسط</span></a></li>
+            <li data-search-text="models"><a class="nav-link" href="models-migrations.html"><span>🧱 Models & Migrations</span><span class="level-badge level-mid">متوسط</span></a></li>
+            <li data-search-text="requests"><a class="nav-link" href="requests-responses.html"><span>📨 Requests & Responses</span><span class="level-badge level-mid">متوسط</span></a></li>
+            <li data-search-text="auth"><a class="nav-link" href="auth-sanctum.html"><span>🔐 Auth Sanctum</span><span class="level-badge level-mid">متوسط</span></a></li>
+            <li data-search-text="middleware"><a class="nav-link" href="middleware.html"><span>🛡️ Middleware</span><span class="level-badge level-mid">متوسط</span></a></li>
+            <li data-search-text="queues"><a class="nav-link" href="queues.html"><span>📬 Queues</span><span class="level-badge level-advanced">متقدم</span></a></li>
+            <li data-search-text="events"><a class="nav-link" href="events-listeners.html"><span>📡 Events</span><span class="level-badge level-advanced">متقدم</span></a></li>
+            <li data-search-text="testing"><a class="nav-link" href="testing-pest.html"><span>🧪 Testing Pest</span><span class="level-badge level-mid">متوسط</span></a></li>
+            <li data-search-text="swagger"><a class="nav-link" href="swagger-docs.html"><span>📄 Swagger Docs</span><span class="level-badge level-mid">متوسط</span></a></li>
+            <li data-search-text="postman"><a class="nav-link" href="postman-demo.html"><span>🚀 Postman Demo</span><span class="level-badge level-beginner">مبتدئ</span></a></li>
+            <li data-search-text="glossary"><a class="nav-link" href="glossary.html"><span>📖 Glossary</span><span class="level-badge level-beginner">مبتدئ</span></a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <div class="scrim" data-scrim></div>
+
+      <main class="main-shell">
+        <header class="topbar"><button class="menu-btn" data-menu-btn type="button">Menu</button><strong>Glossary</strong></header>
+        <div class="content">
+          <section class="hero fade-in">
+            <p class="eyebrow">Technical Dictionary</p>
+            <h1>قاموس المصطلحات التقنية</h1>
+            <p>
+              هاد الصفحة معمولة باش ما تبقاش كتضيع فالكلمات التقنية.
+              أي term ما فهمتوش، رجع ليه من هنا بتفسير بسيط بالدارجة + مثال صغير.
+            </p>
+          </section>
+
+          <section class="article">
+            <article class="block fade-in">
+              <h2>API Basics</h2>
+              <div class="terms-grid">
+                <div class="term-card"><h4>API</h4><p>واجهة تواصل كتخلي تطبيقات مختلفة يهضرو مع بعضهم.</p></div>
+                <div class="term-card"><h4>REST</h4><p>طريقة تنظيم endpoints على شكل resources.</p></div>
+                <div class="term-card"><h4>Endpoint</h4><p>URL ديال خدمة معينة بحال <code>/api/products</code>.</p></div>
+                <div class="term-card"><h4>HTTP</h4><p>البروتوكول اللي كينقل request/response فالويب.</p></div>
+                <div class="term-card"><h4>JSON</h4><p>format ديال data اللي كتستعمل غالبا فAPIs.</p></div>
+                <div class="term-card"><h4>Status Code</h4><p>رقم كيوصف نتيجة الطلب (200, 404, 422...)</p></div>
+              </div>
+            </article>
+
+            <article class="block fade-in">
+              <h2>Laravel Core Terms</h2>
+              <div class="terms-grid">
+                <div class="term-card"><h4>Route</h4><p>الربط بين URL و function/controller.</p></div>
+                <div class="term-card"><h4>Controller</h4><p>كلاس فيه logic ديال endpoint.</p></div>
+                <div class="term-card"><h4>Model</h4><p>كلاس كيمثل table فdatabase.</p></div>
+                <div class="term-card"><h4>Migration</h4><p>File كينشئ أو يبدل structure ديال tables.</p></div>
+                <div class="term-card"><h4>Seeder</h4><p>Data تجريبية كتعمر بيها database.</p></div>
+                <div class="term-card"><h4>Eloquent</h4><p>ORM ديال Laravel للتعامل مع data بطريقة object.</p></div>
+                <div class="term-card"><h4>Artisan</h4><p>CLI commands ديال Laravel بحال <code>php artisan migrate</code>.</p></div>
+                <div class="term-card"><h4>Composer</h4><p>manager ديال packages فPHP.</p></div>
+              </div>
+            </article>
+
+            <article class="block fade-in">
+              <h2>Security Terms</h2>
+              <div class="terms-grid">
+                <div class="term-card"><h4>Authentication</h4><p>التأكد من الهوية: شكون نتا؟</p></div>
+                <div class="term-card"><h4>Authorization</h4><p>الصلاحيات: شنو مسموح ليك تدير؟</p></div>
+                <div class="term-card"><h4>Sanctum</h4><p>Laravel package للtoken auth فAPIs.</p></div>
+                <div class="term-card"><h4>Bearer Token</h4><p>token كيتبعت فheader: <code>Authorization: Bearer ...</code></p></div>
+                <div class="term-card"><h4>Middleware</h4><p>فلتر كيدوز request قبل controller.</p></div>
+                <div class="term-card"><h4>CORS</h4><p>قانون ديال شكون يقدر يوصل للAPI من برا.</p></div>
+                <div class="term-card"><h4>Rate Limiting</h4><p>تحديد عدد الطلبات فمدة معينة.</p></div>
+                <div class="term-card"><h4>Validation</h4><p>التحقق من data قبل ما تخزنها.</p></div>
+                <div class="term-card"><h4>SQL Injection</h4><p>هجوم كيحاول يدخل SQL خبيث فالinput.</p></div>
+                <div class="term-card"><h4>XSS</h4><p>هجوم كيدخل script خبيث فالواجهة.</p></div>
+              </div>
+            </article>
+
+            <article class="block fade-in">
+              <h2>Architecture & Quality</h2>
+              <div class="terms-grid">
+                <div class="term-card"><h4>MVC</h4><p>Pattern كيقسم المشروع: Model / Controller.</p></div>
+                <div class="term-card"><h4>Service Layer</h4><p>طبقة فيها business logic المعقد.</p></div>
+                <div class="term-card"><h4>Repository</h4><p>طبقة between service و model لتنظيم queries.</p></div>
+                <div class="term-card"><h4>Dependency Injection</h4><p>تمرير dependencies بدل ما تcreate classes يدويًا.</p></div>
+                <div class="term-card"><h4>Refactor</h4><p>تحسين الكود بلا ما تبدل behavior.</p></div>
+                <div class="term-card"><h4>Code Review</h4><p>مراجعة الكود من team قبل merge.</p></div>
+              </div>
+            </article>
+
+            <article class="block fade-in">
+              <h2>Async + Testing + Docs</h2>
+              <div class="terms-grid">
+                <div class="term-card"><h4>Queue</h4><p>طابور ديال jobs فالخلفية.</p></div>
+                <div class="term-card"><h4>Job</h4><p>مهمة وحدة كتخدم فالqueue.</p></div>
+                <div class="term-card"><h4>Worker</h4><p>process كيشد jobs من queue وينفذهم.</p></div>
+                <div class="term-card"><h4>Event</h4><p>حدث وقع (مثال: user registered).</p></div>
+                <div class="term-card"><h4>Listener</h4><p>code كيشد event وكيخدم action.</p></div>
+                <div class="term-card"><h4>Pest</h4><p>framework tests سهل ومرتب لLaravel.</p></div>
+                <div class="term-card"><h4>Feature Test</h4><p>test كيجرب endpoint كامل.</p></div>
+                <div class="term-card"><h4>Unit Test</h4><p>test كيجرب function صغيرة بوحدها.</p></div>
+                <div class="term-card"><h4>Swagger/OpenAPI</h4><p>standard لتوثيق API.</p></div>
+                <div class="term-card"><h4>Postman</h4><p>tool لتجربة requests ديال API.</p></div>
+              </div>
+            </article>
+
+            <article class="block fade-in">
+              <h2>كيفاش تستعمل هاد القاموس صح</h2>
+              <ol>
+                <li>كل module كتقراه، رجع لهنا وشوف terms الجداد.</li>
+                <li>كتب term + التفسير ديالو فدفتر صغير ديالك.</li>
+                <li>جرب دير مثال صغير بكل term مهم.</li>
+              </ol>
+              <div class="callout callout-tip">إلا فهمتي المصطلحات، 50% من تعلم backend راه تسالاو.</div>
+            </article>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script src="../assets/js/navigation.js"></script>
+    <script src="../assets/js/search.js"></script>
+    <script src="../assets/js/highlight.js"></script>
+  </body>
+</html>

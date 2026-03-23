@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>HOOD™ — The Only Hoodie</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --void:#050505;--s1:#0c0c0c;--s2:#141414;--s3:#1c1c1c;--s4:#252525;
+  --b1:#1a1a1a;--b2:#282828;--b3:#383838;
+  --w:#f2ede6;--w2:#b8b2a8;--w3:#6a6460;--w4:#3a3835;
+  --acc:#e8d44d;--acc2:#c4b23a;--acc3:#2a2500;
+  --red:#c0392b;--red2:#1a0503;
+  --green:#22c55e;--green2:#052e16;
+  --font-d:'Space Mono',monospace;
+  --font-b:'DM Sans',sans-serif;
+  --r:0px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;border-radius:0!important}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-b);background:var(--void);color:var(--w);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font-family:var(--font-b);cursor:pointer;background:none;border:none;color:inherit}
+img{display:block;max-width:100%}
+select{font-family:var(--font-b)}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:var(--void)}
+::-webkit-scrollbar-thumb{background:var(--b3)}
+
+/* ── ANN BAR ── */
+.ann{background:var(--w);color:var(--void);height:30px;display:flex;align-items:center;overflow:hidden;font-family:var(--font-d);font-size:10px;letter-spacing:.12em}
+.ann-inner{display:flex;white-space:nowrap;animation:ticker 35s linear infinite;gap:0}
+.ann-seg{padding:0 48px}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── NAV ── */
+.nav{position:sticky;top:0;z-index:90;background:rgba(5,5,5,.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--b1);height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 40px}
+.nav-logo{font-family:var(--font-d);font-size:18px;letter-spacing:.22em;cursor:pointer;transition:opacity .15s}
+.nav-logo:hover{opacity:.7}
+.nav-links{display:flex;gap:28px}
+.nav-lnk{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--w3);transition:color .15s;padding:0}
+.nav-lnk:hover,.nav-lnk.on{color:var(--w)}
+.nav-r{display:flex;align-items:center;gap:16px}
+.nav-search{color:var(--w3);font-size:16px;padding:4px;transition:color .15s}
+.nav-search:hover{color:var(--w)}
+.cart-trig{border:1px solid var(--b2);padding:6px 14px;font-family:var(--font-d);font-size:9px;letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:8px;transition:border-color .15s}
+.cart-trig:hover{border-color:var(--w)}
+.c-pill{background:var(--w);color:var(--void);font-size:9px;font-weight:700;padding:1px 5px;min-width:16px;text-align:center}
+
+/* ── PAGES ── */
+.pg{display:none;animation:fadeIn .25s ease}
+.pg.on{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── HERO ── */
+.hero{height:calc(100svh - 84px);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;background:var(--s1)}
+.hero-noise{position:absolute;inset:0;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px}
+.hero-ghost{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:var(--font-d);font-size:clamp(80px,18vw,240px);color:rgba(242,237,230,.035);white-space:nowrap;pointer-events:none;line-height:1;user-select:none;letter-spacing:-.02em}
+.hero-line{position:absolute;top:0;left:0;width:1px;height:100%;background:var(--b1)}
+.hero-line:nth-child(3){left:33.33%}
+.hero-line:nth-child(4){left:66.66%}
+.hero-line:nth-child(5){left:100%}
+.hero-body{position:relative;padding:0 40px 52px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.hero-h1{font-family:var(--font-d);font-size:clamp(44px,9vw,108px);line-height:.9;letter-spacing:-.025em;text-transform:uppercase}
+.hero-sub{font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--w3);margin-top:18px;display:flex;align-items:center;gap:10px}
+.hero-sub::before{content:'';display:block;width:24px;height:1px;background:var(--w4)}
+.hero-actions{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.hero-scroll{font-family:var(--font-d);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--w4)}
+.btn-cta{background:var(--w);color:var(--void);font-family:var(--font-d);font-size:10px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--w);padding:13px 30px;transition:background .15s,color .15s}
+.btn-cta:hover{background:var(--void);color:var(--w)}
+.btn-out{background:transparent;color:var(--w);border:1px solid var(--b3);font-family:var(--font-d);font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:12px 28px;transition:border-color .15s,color .15s}
+.btn-out:hover{border-color:var(--w)}
+
+/* ── MARQUEE ── */
+.mq{border-top:1px solid var(--b1);border-bottom:1px solid var(--b1);overflow:hidden;padding:12px 0}
+.mq-inner{display:flex;white-space:nowrap;animation:ticker 22s linear infinite;font-family:var(--font-d);font-size:10px;letter-spacing:.14em;color:var(--w3);gap:0}
+.mq-seg{padding:0 40px}
+.mq-dot{color:var(--w4);margin:0 4px}
+
+/* ── SECTION ── */
+.sec{padding:72px 40px}
+.sec-sm{padding:40px 40px}
+.sec-hdr{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:36px;padding-bottom:16px;border-bottom:1px solid var(--b1)}
+.sec-label{font-family:var(--font-d);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--w4);margin-bottom:6px}
+.sec-title{font-family:var(--font-d);font-size:clamp(22px,4.5vw,52px);text-transform:uppercase;letter-spacing:-.02em;line-height:1}
+.lnk-all{font-family:var(--font-d);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--w3);border-bottom:1px solid var(--b3);padding-bottom:2px;transition:color .15s,border-color .15s}
+.lnk-all:hover{color:var(--w);border-color:var(--w)}
+
+/* ── PRODUCT GRID ── */
+.pg-grid{display:grid;gap:1px;background:var(--b1)}
+.pg-grid-4{grid-template-columns:repeat(4,1fr)}
+.pg-grid-3{grid-template-columns:repeat(3,1fr)}
+.pg-grid-auto{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+
+/* ── PRODUCT CARD ── */
+.pc{background:var(--void);cursor:pointer;position:relative;overflow:hidden;transition:background .2s}
+.pc:hover{background:var(--s1)}
+.pc-img{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--s2)}
+.pc-img-inner{width:100%;height:100%;transition:transform .7s cubic-bezier(.25,.46,.45,.94);display:flex;align-items:center;justify-content:center}
+.pc:hover .pc-img-inner{transform:scale(1.05)}
+.pc-badge{position:absolute;top:10px;left:10px;font-family:var(--font-d);font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;z-index:2}
+.bn{background:var(--w);color:var(--void)}
+.bs{background:var(--void);border:1px solid var(--b3);color:var(--w3)}
+.bl{background:var(--red);color:var(--w)}
+.ba{background:var(--acc);color:var(--void)}
+.bh{background:var(--void);border:1px solid var(--b3);color:var(--w3)}
+.pc-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,5,5,.96) 0%,transparent 55%);transform:translateY(100%);transition:transform .28s ease;display:flex;align-items:flex-end;padding:12px;gap:5px;flex-wrap:wrap;z-index:3}
+.pc:hover .pc-overlay{transform:translateY(0)}
+.sq{width:34px;height:34px;background:transparent;border:1px solid rgba(242,237,230,.25);color:rgba(242,237,230,.6);font-family:var(--font-d);font-size:9px;cursor:pointer;transition:all .12s;text-transform:uppercase}
+.sq:hover{background:var(--w);color:var(--void);border-color:var(--w)}
+.sq.oos{opacity:.2;cursor:not-allowed}
+.pc-info{padding:12px 14px 16px;border-top:1px solid var(--b1);display:flex;justify-content:space-between;align-items:flex-start}
+.pc-name{font-family:var(--font-d);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--w);line-height:1.5}
+.pc-sub{font-size:10px;color:var(--w4);text-transform:uppercase;letter-spacing:.06em;margin-top:3px}
+.pc-price{font-family:var(--font-d);font-size:12px;white-space:nowrap}
+.pc-price-old{text-decoration:line-through;color:var(--w4);font-size:10px}
+
+/* ── COLLECTIONS BENTO ── */
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--b1)}
+.bc{position:relative;overflow:hidden;cursor:pointer;background:var(--s1);display:flex;flex-direction:column;justify-content:flex-end}
+.bc.tall{aspect-ratio:4/5}
+.bc.wide{grid-column:span 2;aspect-ratio:21/8}
+.bc-bg{position:absolute;inset:0;transition:transform .9s ease}
+.bc:hover .bc-bg{transform:scale(1.04)}
+.bc-grad{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,5,5,.9) 0%,rgba(5,5,5,.3) 60%,transparent 100%)}
+.bc-info{position:relative;z-index:2;padding:22px}
+.bc-tag{font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--w3);margin-bottom:6px}
+.bc-name{font-family:var(--font-d);font-size:clamp(15px,2.8vw,26px);text-transform:uppercase;letter-spacing:.03em;margin-bottom:10px}
+.bc-cta{font-family:var(--font-d);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--w3);border-bottom:1px solid var(--b3);padding-bottom:2px;display:inline-block;background:none;border-left:none;border-top:none;border-right:none;transition:color .15s,border-color .15s}
+.bc:hover .bc-cta{color:var(--w);border-color:var(--w)}
+
+/* pattern fills for collection cards */
+.pat-1{background:linear-gradient(135deg,#0c0c0c,#0f0e0c)}
+.pat-2{background:linear-gradient(135deg,#0e0d0b,#141210)}
+.pat-3{background:linear-gradient(135deg,#0a0a10,#0d0c0c)}
+.pat-4{background:linear-gradient(135deg,#100e0a,#0c0c0c)}
+.pat-5{background:linear-gradient(135deg,#0c100c,#0d0d0d)}
+.pat-wide{background:linear-gradient(135deg,#0a0a0a,#111)}
+
+/* ── MANIFESTO ── */
+.mani{padding:100px 40px;max-width:960px;margin:0 auto;text-align:center;border-top:1px solid var(--b1)}
+.mani-eye{font-family:var(--font-d);font-size:9px;letter-spacing:.26em;text-transform:uppercase;color:var(--w4);margin-bottom:32px}
+.mani-body{font-family:var(--font-d);font-size:clamp(17px,3.2vw,38px);line-height:1.35;letter-spacing:-.01em;text-transform:uppercase}
+.mani-dim{color:var(--w3)}
+
+/* ── SHOP HEADER ── */
+.shop-top{padding:52px 40px 28px;border-bottom:1px solid var(--b1);display:flex;justify-content:space-between;align-items:flex-end}
+.shop-h{font-family:var(--font-d);font-size:clamp(28px,7vw,80px);text-transform:uppercase;letter-spacing:-.03em;line-height:.9}
+.shop-meta{text-align:right}
+.shop-ct{font-family:var(--font-d);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--w4)}
+
+/* ── FILTER BAR ── */
+.fbar{padding:14px 40px;border-bottom:1px solid var(--b1);display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:var(--void)}
+.fb{border:1px solid var(--b2);color:var(--w3);font-family:var(--font-d);font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;transition:all .15s}
+.fb:hover,.fb.on{border-color:var(--w);color:var(--w);background:var(--s2)}
+.fsep{width:1px;height:18px;background:var(--b2);margin:0 4px;flex-shrink:0}
+.fsort{background:var(--s1);border:1px solid var(--b2);color:var(--w3);font-family:var(--font-d);font-size:9px;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;outline:none;transition:all .15s}
+.fsort:hover{border-color:var(--w);color:var(--w)}
+.fsort option{background:var(--s2);color:var(--w)}
+
+/* ── DETAIL ── */
+.det-wrap{display:grid;grid-template-columns:1fr 400px;min-height:calc(100vh - 84px)}
+.det-gal{position:sticky;top:54px;height:calc(100vh - 54px);background:var(--s1);border-right:1px solid var(--b1);overflow:hidden;display:flex;flex-direction:column}
+.det-main{flex:1;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}
+.det-thumbs{display:flex;gap:4px;padding:12px;border-top:1px solid var(--b1);background:var(--s2)}
+.det-thumb{width:54px;height:70px;overflow:hidden;cursor:pointer;border:1px solid transparent;flex-shrink:0;background:var(--s3);display:flex;align-items:center;justify-content:center;transition:border-color .15s}
+.det-thumb.on{border-color:var(--w)}
+.det-panel{padding:44px 36px;overflow-y:auto;display:flex;flex-direction:column;gap:24px;border-right:none}
+.det-coll{font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--w4);border-left:2px solid var(--w4);padding-left:10px}
+.det-name{font-family:var(--font-d);font-size:clamp(20px,2.8vw,32px);text-transform:uppercase;line-height:1.05;letter-spacing:-.01em}
+.det-price{font-family:var(--font-d);font-size:20px;letter-spacing:.04em;display:flex;align-items:baseline;gap:10px}
+.det-oldprice{font-size:13px;color:var(--w4);text-decoration:line-through}
+.det-div{height:1px;background:var(--b1)}
+.det-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0}
+.det-lbl{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--w3)}
+.det-val{font-size:11px;text-transform:uppercase;letter-spacing:.07em}
+.sz-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.sz-err{font-size:10px;color:var(--red);letter-spacing:.08em;text-transform:uppercase}
+.sz-grid{display:flex;gap:5px;flex-wrap:wrap}
+.sz-btn{width:46px;height:46px;background:transparent;border:1px solid var(--b2);color:var(--w3);font-family:var(--font-d);font-size:10px;cursor:pointer;transition:all .12s;text-transform:uppercase;position:relative}
+.sz-btn:hover{border-color:var(--w);color:var(--w)}
+.sz-btn.on{background:var(--w);color:var(--void);border-color:var(--w)}
+.sz-btn.oos{opacity:.22;cursor:not-allowed}
+.sz-btn.oos::after{content:'';position:absolute;top:50%;left:4px;right:4px;height:1px;background:var(--w3);transform:rotate(-20deg)}
+.btn-atc{width:100%;background:var(--w);color:var(--void);border:1px solid var(--w);font-family:var(--font-d);font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:15px;transition:background .15s,color .15s}
+.btn-atc:hover{background:var(--void);color:var(--w)}
+.btn-atc:disabled{background:var(--b3);border-color:var(--b3);color:var(--w4);cursor:not-allowed}
+.det-desc{font-size:13px;color:var(--w3);line-height:1.9}
+.det-spec{background:var(--s1);border:1px solid var(--b1);padding:16px}
+.det-spec-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--b1);font-size:12px}
+.det-spec-row:last-child{border-bottom:none}
+.det-spec-k{color:var(--w4);text-transform:uppercase;letter-spacing:.08em;font-size:10px;font-weight:600}
+.det-spec-v{color:var(--w);text-transform:uppercase;letter-spacing:.06em}
+
+/* ── ABOUT ── */
+.ab-hero{padding:88px 40px 72px;border-bottom:1px solid var(--b1)}
+.ab-eye{font-family:var(--font-d);font-size:9px;letter-spacing:.26em;text-transform:uppercase;color:var(--w4);margin-bottom:20px}
+.ab-h{font-family:var(--font-d);font-size:clamp(36px,8vw,100px);text-transform:uppercase;letter-spacing:-.03em;line-height:.9;max-width:900px}
+.ab-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--b1)}
+.ab-cell{background:var(--void);padding:52px 44px}
+.ab-cell:nth-child(even){background:var(--s1)}
+.ab-num{font-family:var(--font-d);font-size:52px;color:var(--w4);line-height:1;margin-bottom:14px}
+.ab-ct{font-family:var(--font-d);font-size:12px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px}
+.ab-cp{font-size:13px;color:var(--w3);line-height:1.9;max-width:400px}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--b1);border-top:1px solid var(--b1);border-bottom:1px solid var(--b1)}
+.stat-c{background:var(--void);padding:36px 44px}
+.stat-n{font-family:var(--font-d);font-size:clamp(28px,5vw,52px);line-height:1;margin-bottom:8px}
+.stat-l{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--w4)}
+
+/* ── CONTACT ── */
+.ct-wrap{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--b1);min-height:calc(100vh - 84px)}
+.ct-l{background:var(--void);padding:72px 56px;display:flex;flex-direction:column;justify-content:space-between}
+.ct-h{font-family:var(--font-d);font-size:clamp(30px,6vw,76px);text-transform:uppercase;letter-spacing:-.03em;line-height:.92;margin-bottom:28px}
+.ct-p{font-size:13px;color:var(--w3);line-height:1.9;max-width:360px}
+.ct-info{margin-top:40px;display:flex;flex-direction:column;gap:10px}
+.ct-info-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--b1);font-family:var(--font-d);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.ct-info-k{color:var(--w4)}
+.ct-info-v{color:var(--w)}
+.ct-r{background:var(--s1);padding:72px 56px;display:flex;flex-direction:column;justify-content:center}
+.ct-form-hdr{font-family:var(--font-d);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:28px;padding-bottom:18px;border-bottom:1px solid var(--b1)}
+.fl{margin-bottom:18px}
+.fl-lbl{display:block;font-size:9px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--w3);margin-bottom:7px}
+.fi{width:100%;background:var(--s2);border:1px solid var(--b2);color:var(--w);padding:11px 13px;font-size:13px;font-family:var(--font-b);outline:none;transition:border-color .15s;-webkit-appearance:none}
+.fi:focus{border-color:var(--w)}
+.fi::placeholder{color:var(--w4);font-size:11px;letter-spacing:.05em}
+.ft{resize:vertical;min-height:90px}
+.btn-send{width:100%;background:var(--w);color:var(--void);font-family:var(--font-d);font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:14px;border:none;transition:opacity .15s;margin-top:6px}
+.btn-send:hover{opacity:.85}
+
+/* ── CART DRAWER ── */
+.cb{position:fixed;inset:0;background:rgba(5,5,5,.78);z-index:198;opacity:0;pointer-events:none;transition:opacity .3s}
+.cb.on{opacity:1;pointer-events:all}
+.cd{position:fixed;top:0;right:0;width:390px;height:100vh;background:var(--void);border-left:1px solid var(--b2);z-index:199;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .32s cubic-bezier(.25,.46,.45,.94)}
+.cd.on{transform:translateX(0)}
+.cd-hdr{padding:18px 22px;border-bottom:1px solid var(--b1);display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+.cd-title{font-family:var(--font-d);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.cd-close{color:var(--w3);font-size:20px;line-height:1;padding:4px;transition:color .15s}
+.cd-close:hover{color:var(--w)}
+.cd-body{flex:1;overflow-y:auto}
+.cd-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:14px;padding:48px;text-align:center}
+.cd-empty-icon{font-family:var(--font-d);font-size:36px;color:var(--w4)}
+.cd-empty-txt{font-family:var(--font-d);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--w4);line-height:1.9}
+.ci{display:grid;grid-template-columns:68px 1fr auto;gap:12px;padding:16px 22px;border-bottom:1px solid var(--b1);align-items:start}
+.ci-img{width:68px;aspect-ratio:3/4;background:var(--s2);display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-size:8px;color:var(--w4);letter-spacing:.1em;flex-shrink:0}
+.ci-name{font-family:var(--font-d);font-size:10px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+.ci-meta{font-size:11px;color:var(--w4);text-transform:uppercase;letter-spacing:.05em}
+.ci-qty{display:flex;align-items:center;gap:7px;margin-top:9px}
+.qb{width:22px;height:22px;border:1px solid var(--b2);color:var(--w);font-size:13px;display:flex;align-items:center;justify-content:center;transition:border-color .15s;line-height:1}
+.qb:hover{border-color:var(--w)}
+.qn{font-family:var(--font-d);font-size:11px;min-width:16px;text-align:center}
+.ci-p{font-family:var(--font-d);font-size:12px}
+.ci-rm{color:var(--w4);font-size:18px;line-height:1;padding:2px;transition:color .15s;margin-top:2px}
+.ci-rm:hover{color:var(--red)}
+.cd-foot{padding:20px 22px;border-top:1px solid var(--b1);flex-shrink:0}
+.cd-tot{display:flex;justify-content:space-between;margin-bottom:14px;font-family:var(--font-d);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.cd-tot-v{font-size:15px}
+.btn-co{width:100%;background:var(--w);color:var(--void);font-family:var(--font-d);font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:15px;border:none;transition:opacity .15s}
+.btn-co:hover{opacity:.86}
+
+/* ── CONFIRM PAGE ── */
+.conf{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(100vh - 84px);padding:60px 40px;text-align:center;gap:20px;border-top:1px solid var(--b1)}
+.conf-check{width:56px;height:56px;border:1px solid var(--green);display:flex;align-items:center;justify-content:center;margin:0 auto;font-size:22px;color:var(--green)}
+.conf-h{font-family:var(--font-d);font-size:clamp(22px,4vw,44px);text-transform:uppercase;letter-spacing:-.02em;line-height:1}
+.conf-id{font-family:var(--font-d);font-size:12px;letter-spacing:.16em;color:var(--acc);padding:8px 18px;border:1px solid var(--acc3)}
+.conf-p{font-size:13px;color:var(--w3);max-width:380px;line-height:1.8}
+
+/* ── FOOTER ── */
+.foot{border-top:1px solid var(--b1);padding:48px 40px;display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:40px}
+.foot-logo{font-family:var(--font-d);font-size:16px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:10px}
+.foot-tag{font-size:11px;color:var(--w4);line-height:1.8;max-width:200px}
+.foot-h{font-family:var(--font-d);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--w3);margin-bottom:14px}
+.foot-lnk{display:block;font-size:12px;color:var(--w4);margin-bottom:8px;letter-spacing:.03em;transition:color .15s;text-align:left;padding:0}
+.foot-lnk:hover{color:var(--w)}
+.foot-bot{border-top:1px solid var(--b1);padding:14px 40px;display:flex;justify-content:space-between;align-items:center}
+.foot-cp{font-family:var(--font-d);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--w4)}
+
+/* ── AUTH PAGES ── */
+.auth-wrap{min-height:calc(100vh - 84px);display:flex;align-items:center;justify-content:center;padding:60px 40px;border-top:1px solid var(--b1)}
+.auth-box{width:100%;max-width:420px;border:1px solid var(--b2);padding:40px}
+.auth-title{font-family:var(--font-d);font-size:22px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.auth-sub{font-size:12px;color:var(--w3);margin-bottom:32px;letter-spacing:.03em}
+.auth-switch{text-align:center;margin-top:20px;font-size:12px;color:var(--w4)}
+.auth-switch button{color:var(--w);text-decoration:underline;text-underline-offset:3px;font-size:12px;padding:0}
+
+/* ── ACCOUNT ── */
+.acc-wrap{padding:56px 40px;border-top:1px solid var(--b1)}
+.acc-hdr{border-bottom:1px solid var(--b1);padding-bottom:20px;margin-bottom:36px;display:flex;justify-content:space-between;align-items:flex-end}
+.acc-h{font-family:var(--font-d);font-size:clamp(22px,4vw,44px);text-transform:uppercase;letter-spacing:-.02em}
+.acc-grid{display:grid;grid-template-columns:300px 1fr;gap:1px;background:var(--b1)}
+.acc-sidebar{background:var(--void);padding:28px}
+.acc-nav-btn{display:block;width:100%;text-align:left;font-family:var(--font-d);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--w3);padding:10px 0;border-bottom:1px solid var(--b1);transition:color .15s}
+.acc-nav-btn:hover,.acc-nav-btn.on{color:var(--w)}
+.acc-content{background:var(--s1);padding:28px}
+.acc-sec-h{font-family:var(--font-d);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid var(--b1)}
+.order-row{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--b1);font-size:12px}
+.order-id{font-family:var(--font-d);font-size:10px;letter-spacing:.08em;color:var(--acc)}
+.order-status{font-family:var(--font-d);font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border:1px solid}
+.os-confirmed{border-color:#1a5c2e;color:var(--green);background:var(--green2)}
+.os-shipped{border-color:#2a3a7e;color:#7b8fe8;background:#070b1a}
+.os-pending{border-color:#665500;color:#ccaa00;background:#1a1400}
+.os-delivered{border-color:var(--b2);color:var(--w3);background:var(--s2)}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--w);color:var(--void);font-family:var(--font-d);font-size:9px;letter-spacing:.14em;text-transform:uppercase;padding:11px 22px;z-index:300;transition:transform .3s ease;white-space:nowrap;pointer-events:none}
+.toast.on{transform:translateX(-50%) translateY(0)}
+
+/* ── DIVIDER ── */
+.div{height:1px;background:var(--b1)}
+
+/* ── SIZE GUIDE ── */
+.sg-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:16px}
+.sg-table th{padding:8px 12px;text-align:left;font-family:var(--font-d);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--w3);background:var(--s1);border:1px solid var(--b1)}
+.sg-table td{padding:8px 12px;border:1px solid var(--b1);color:var(--w3)}
+.sg-table tr:hover td{background:var(--s2)}
+
+/* Coloured product placeholder */
+.pp{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-size:clamp(14px,3vw,32px);color:rgba(242,237,230,.06);text-transform:uppercase;letter-spacing:.04em;user-select:none}
+</style>
+</head>
+<body>
+
+<!-- ANN BAR -->
+<div class="ann">
+  <div class="ann-inner">
+    <span class="ann-seg">FREE SHIPPING OVER 500 MAD &nbsp;•&nbsp; NEW DROP: VOID SERIES 002 &nbsp;•&nbsp; LIMITED QUANTITIES &nbsp;•&nbsp; HOOD™ — ONE BRAND ONE PRODUCT &nbsp;•&nbsp; 380GSM MINIMUM &nbsp;•&nbsp; RESTOCKED: CORE BLACK &nbsp;•&nbsp; ARCHIVE: LAST SIZES &nbsp;•&nbsp;</span>
+    <span class="ann-seg">FREE SHIPPING OVER 500 MAD &nbsp;•&nbsp; NEW DROP: VOID SERIES 002 &nbsp;•&nbsp; LIMITED QUANTITIES &nbsp;•&nbsp; HOOD™ — ONE BRAND ONE PRODUCT &nbsp;•&nbsp; 380GSM MINIMUM &nbsp;•&nbsp; RESTOCKED: CORE BLACK &nbsp;•&nbsp; ARCHIVE: LAST SIZES &nbsp;•&nbsp;</span>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="nav">
+  <div class="nav-logo" onclick="go('home')">HOOD™</div>
+  <div class="nav-links">
+    <button class="nav-lnk on" id="nl-home" onclick="go('home')">Home</button>
+    <button class="nav-lnk" id="nl-shop" onclick="go('shop')">Shop</button>
+    <button class="nav-lnk" id="nl-collections" onclick="go('collections')">Collections</button>
+    <button class="nav-lnk" id="nl-about" onclick="go('about')">About</button>
+    <button class="nav-lnk" id="nl-contact" onclick="go('contact')">Contact</button>
+  </div>
+  <div class="nav-r">
+    <button class="nav-search" onclick="go('account')" title="Account">⊙</button>
+    <button class="cart-trig" onclick="toggleCart()">CART <span class="c-pill" id="cCount">0</span></button>
+  </div>
+</nav>
+
+<!-- ═══════════════ HOME ═══════════════ -->
+<div class="pg on" id="pg-home">
+  <section class="hero">
+    <div class="hero-noise"></div>
+    <div class="hero-line"></div><div class="hero-line"></div><div class="hero-line"></div><div class="hero-line"></div>
+    <div class="hero-ghost">HOOD™</div>
+    <div class="hero-body">
+      <div>
+        <h1 class="hero-h1">THE<br>ONLY<br>HOODIE<br>YOU NEED.</h1>
+        <p class="hero-sub">One Brand &nbsp;·&nbsp; One Product &nbsp;·&nbsp; No Compromise</p>
+      </div>
+      <div class="hero-actions">
+        <p class="hero-scroll">↓ Scroll</p>
+        <button class="btn-cta" onclick="go('shop')">SHOP ALL →</button>
+        <button class="btn-out" onclick="go('collections')">COLLECTIONS</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="mq"><div class="mq-inner">
+    <span class="mq-seg">HOOD™</span><span class="mq-dot">///</span>
+    <span class="mq-seg">380GSM FRENCH TERRY</span><span class="mq-dot">///</span>
+    <span class="mq-seg">DEAD STOCK MENTALITY</span><span class="mq-dot">///</span>
+    <span class="mq-seg">WORN FOREVER</span><span class="mq-dot">///</span>
+    <span class="mq-seg">CRAFTED SLOW</span><span class="mq-dot">///</span>
+    <span class="mq-seg">LIMITED DROPS</span><span class="mq-dot">///</span>
+    <span class="mq-seg">HOOD™</span><span class="mq-dot">///</span>
+    <span class="mq-seg">380GSM FRENCH TERRY</span><span class="mq-dot">///</span>
+    <span class="mq-seg">DEAD STOCK MENTALITY</span><span class="mq-dot">///</span>
+    <span class="mq-seg">WORN FOREVER</span><span class="mq-dot">///</span>
+    <span class="mq-seg">CRAFTED SLOW</span><span class="mq-dot">///</span>
+    <span class="mq-seg">LIMITED DROPS</span><span class="mq-dot">///</span>
+  </div></div>
+
+  <section class="sec">
+    <div class="sec-hdr">
+      <div><div class="sec-label">Latest Drop</div><div class="sec-title">VOID SERIES 002</div></div>
+      <button class="lnk-all" onclick="go('shop')">VIEW ALL →</button>
+    </div>
+    <div class="pg-grid pg-grid-4" id="home-feat"></div>
+  </section>
+
+  <section class="sec-sm" style="padding-top:0">
+    <div class="sec-hdr"><div class="sec-label" style="font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--w)">Collections</div><button class="lnk-all" onclick="go('collections')">ALL →</button></div>
+    <div class="bento">
+      <div class="bc tall" onclick="colFilter('VOID SERIES')"><div class="bc-bg pat-1"><div class="pp">VOID</div></div><div class="bc-grad"></div><div class="bc-info"><div class="bc-tag">Seasonal Drop — 2026</div><div class="bc-name">VOID SERIES</div><button class="bc-cta">EXPLORE →</button></div></div>
+      <div class="bc tall" onclick="colFilter('CORE')"><div class="bc-bg pat-2"><div class="pp">CORE</div></div><div class="bc-grad"></div><div class="bc-info"><div class="bc-tag">Permanent Collection</div><div class="bc-name">CORE COLLECTION</div><button class="bc-cta">EXPLORE →</button></div></div>
+      <div class="bc tall" onclick="colFilter('STATEMENT')"><div class="bc-bg pat-3"><div class="pp">STATEMENT</div></div><div class="bc-grad"></div><div class="bc-info"><div class="bc-tag">Graphic Series</div><div class="bc-name">STATEMENT SERIES</div><button class="bc-cta">EXPLORE →</button></div></div>
+      <div class="bc tall" onclick="colFilter('WASHED')"><div class="bc-bg pat-4"><div class="pp">WASHED</div></div><div class="bc-grad"></div><div class="bc-info"><div class="bc-tag">Washed Finishes</div><div class="bc-name">WASHED EDITION</div><button class="bc-cta">EXPLORE →</button></div></div>
+      <div class="bc wide" onclick="colFilter('ARCHIVE')"><div class="bc-bg pat-wide" style="width:100%;height:100%"><div class="pp" style="font-size:clamp(40px,10vw,120px)">ARCHIVE</div></div><div class="bc-grad"></div><div class="bc-info" style="display:flex;justify-content:space-between;align-items:flex-end"><div><div class="bc-tag">Reedition — Last Sizes</div><div class="bc-name">ARCHIVE REEDITION</div><button class="bc-cta">EXPLORE →</button></div><div style="font-family:var(--font-d);font-size:9px;letter-spacing:.14em;color:var(--w3);text-align:right">FINAL UNITS<br>AVAILABLE</div></div></div>
+    </div>
+  </section>
+
+  <div class="mani">
+    <div class="mani-eye">— Our Belief —</div>
+    <p class="mani-body">We don't make collections.<br><span class="mani-dim">We make the hoodie.</span><br>Heavier than you expect.<br><span class="mani-dim">Simpler than you think.</span><br>Built to last longer than<br>the trends that never mattered.</p>
+  </div>
+
+  <div id="home-foot"></div>
+</div>
+
+<!-- ═══════════════ SHOP ═══════════════ -->
+<div class="pg" id="pg-shop">
+  <div class="shop-top">
+    <div><div style="font-family:var(--font-d);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--w4);margin-bottom:8px">HOOD™ — CATALOG</div><div class="shop-h">ALL<br>HOODIES</div></div>
+    <div class="shop-meta"><div class="shop-ct" id="shopCt">— PRODUCTS</div><div style="font-size:11px;color:var(--w4);margin-top:4px">Free shipping 500+ MAD</div></div>
+  </div>
+  <div class="fbar" id="fbar">
+    <button class="fb on" onclick="setF('all',this)">ALL</button>
+    <div class="fsep"></div>
+    <button class="fb" onclick="setF('VOID SERIES',this)">VOID SERIES</button>
+    <button class="fb" onclick="setF('CORE',this)">CORE</button>
+    <button class="fb" onclick="setF('STATEMENT',this)">STATEMENT</button>
+    <button class="fb" onclick="setF('WASHED',this)">WASHED</button>
+    <button class="fb" onclick="setF('ZIP-UP',this)">ZIP-UP</button>
+    <button class="fb" onclick="setF('ARCHIVE',this)">ARCHIVE</button>
+    <div class="fsep"></div>
+    <button class="fb" onclick="setSZ('S',this)">S</button>
+    <button class="fb" onclick="setSZ('M',this)">M</button>
+    <button class="fb" onclick="setSZ('L',this)">L</button>
+    <button class="fb" onclick="setSZ('XL',this)">XL</button>
+    <div class="fsep"></div>
+    <select class="fsort" onchange="setSort(this.value)">
+      <option value="default">SORT: DEFAULT</option>
+      <option value="price-asc">PRICE: LOW → HIGH</option>
+      <option value="price-desc">PRICE: HIGH → LOW</option>
+      <option value="name">A → Z</option>
+    </select>
+  </div>
+  <div class="pg-grid pg-grid-auto" id="shop-grid" style="margin:0"></div>
+  <div id="shop-foot"></div>
+</div>
+
+<!-- ═══════════════ DETAIL ═══════════════ -->
+<div class="pg" id="pg-detail">
+  <div class="det-wrap">
+    <div class="det-gal">
+      <div class="det-main" id="det-main"></div>
+      <div class="det-thumbs" id="det-thumbs"></div>
+    </div>
+    <div class="det-panel">
+      <div class="det-coll" id="det-coll"></div>
+      <h1 class="det-name" id="det-name"></h1>
+      <div class="det-price" id="det-price"></div>
+      <div class="det-div"></div>
+      <div id="det-attrs"></div>
+      <div class="det-div"></div>
+      <div>
+        <div class="sz-hdr">
+          <span class="det-lbl">Size</span>
+          <div style="display:flex;gap:10px;align-items:center">
+            <button class="lnk-all" onclick="go('sizeguide')" style="font-size:9px">SIZE GUIDE</button>
+            <span class="sz-err" id="sz-err" style="display:none">SELECT A SIZE</span>
+          </div>
+        </div>
+        <div class="sz-grid" id="sz-grid"></div>
+      </div>
+      <button class="btn-atc" id="btn-atc" onclick="doAtc()">ADD TO CART →</button>
+      <p class="det-desc" id="det-desc"></p>
+      <div class="det-spec" id="det-spec"></div>
+      <div style="padding:16px;background:var(--s1);border:1px solid var(--b1)">
+        <div style="font-family:var(--font-d);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--w4);margin-bottom:8px">Free Returns &nbsp;·&nbsp; 30 Days</div>
+        <div style="font-size:12px;color:var(--w3)">Not the right size? We cover return shipping within Morocco. No questions asked.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ COLLECTIONS ═══════════════ -->
+<div class="pg" id="pg-collections">
+  <div style="padding:72px 40px 40px;border-bottom:1px solid var(--b1)">
+    <div style="font-family:var(--font-d);font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--w4);margin-bottom:18px">HOOD™ — UNIVERSE</div>
+    <h1 style="font-family:var(--font-d);font-size:clamp(38px,8vw,100px);text-transform:uppercase;letter-spacing:-.03em;line-height:.9">ALL<br>COLLECTIONS</h1>
+  </div>
+  <div id="coll-sections"></div>
+  <div id="coll-foot"></div>
+</div>
+
+<!-- ═══════════════ ABOUT ═══════════════ -->
+<div class="pg" id="pg-about">
+  <div class="ab-hero">
+    <div class="ab-eye">— The Story Behind the Hood —</div>
+    <h1 class="ab-h">WE MAKE<br>ONE THING.<br><span style="color:var(--w3)">WE MAKE IT RIGHT.</span></h1>
+  </div>
+  <div class="ab-grid">
+    <div class="ab-cell"><div class="ab-num">01</div><div class="ab-ct">Why Only Hoodies?</div><p class="ab-cp">Every brand tries to be everything. We refused. HOOD was built on one conviction: obsess over one thing and perfect it. Every stitch, every gram, every seam exists only for the hoodie.</p></div>
+    <div class="ab-cell"><div class="ab-num">02</div><div class="ab-ct">The Weight Standard</div><p class="ab-cp">We don't compromise on fabric. Every HOOD hoodie starts at 380gsm French Terry or heavier. Most brands call this premium. For us, it's the minimum. You'll feel the difference immediately.</p></div>
+    <div class="ab-cell"><div class="ab-num">03</div><div class="ab-ct">Slow Drops, Forever Pieces</div><p class="ab-cp">We drop rarely. When we do, it's deliberate. No filler, no fads. We'd rather you buy one HOOD hoodie and wear it for ten years than own fifteen forgettable ones. Dead stock mentality.</p></div>
+    <div class="ab-cell"><div class="ab-num">04</div><div class="ab-ct">Independent. Always.</div><p class="ab-cp">HOOD is fully independent. No investors. No retail compromises. Every unit is designed, produced, and shipped under direct control — from Marrakech to the world.</p></div>
+    <div class="ab-cell"><div class="ab-num">05</div><div class="ab-ct">Construction First</div><p class="ab-cp">We think about structure before aesthetics. Dropped shoulder. Ribbed hem. Double-needle stitching throughout. Kangaroo pockets lined in French Terry. The details most brands skip, we start with.</p></div>
+    <div class="ab-cell"><div class="ab-num">06</div><div class="ab-ct">Our Promise</div><p class="ab-cp">If a HOOD hoodie fails within its first year of normal wear, we replace it. No receipt needed. No lengthy process. We stand behind what we make because we believe in it completely.</p></div>
+  </div>
+  <div class="stat-row">
+    <div class="stat-c"><div class="stat-n">380<span style="font-size:.5em">GSM</span></div><div class="stat-l">Minimum fabric weight</div></div>
+    <div class="stat-c" style="border-left:1px solid var(--b1)"><div class="stat-n">01</div><div class="stat-l">Product category. Only hoodies.</div></div>
+    <div class="stat-c" style="border-left:1px solid var(--b1)"><div class="stat-n">∞</div><div class="stat-l">Wears before it gives up</div></div>
+  </div>
+  <div class="mani" style="border-bottom:1px solid var(--b1)">
+    <div class="mani-eye">— What We Stand Against —</div>
+    <p class="mani-body"><span class="mani-dim">Fast fashion.</span><br>Thin fabric disguised with logos.<br><span class="mani-dim">Quarterly collections.</span><br>Trends designed to expire.<br>We are the opposite of all of that.</p>
+  </div>
+  <div id="about-foot"></div>
+</div>
+
+<!-- ═══════════════ CONTACT ═══════════════ -->
+<div class="pg" id="pg-contact">
+  <div class="ct-wrap">
+    <div class="ct-l">
+      <div>
+        <h1 class="ct-h">GET IN<br><span style="color:var(--w3)">TOUCH.</span></h1>
+        <p class="ct-p">Questions about your order, sizing, or the next drop? We respond within 24 hours. Every message is read by a real person — not a bot, not a script.</p>
+        <div class="ct-info">
+          <div class="ct-info-row"><span class="ct-info-k">Instagram</span><span class="ct-info-v">@hoodmaroc</span></div>
+          <div class="ct-info-row"><span class="ct-info-k">TikTok</span><span class="ct-info-v">@hoodmaroc</span></div>
+          <div class="ct-info-row"><span class="ct-info-k">Email</span><span class="ct-info-v">hello@hoodmaroc.com</span></div>
+          <div class="ct-info-row"><span class="ct-info-k">Location</span><span class="ct-info-v">Marrakech, Morocco</span></div>
+          <div class="ct-info-row"><span class="ct-info-k">Response</span><span class="ct-info-v">Under 24 Hours</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="ct-r">
+      <div class="ct-form-hdr">SEND A MESSAGE</div>
+      <div class="fl"><label class="fl-lbl">Your Name</label><input class="fi" type="text" placeholder="Full name"/></div>
+      <div class="fl"><label class="fl-lbl">Email Address</label><input class="fi" type="email" placeholder="your@email.com"/></div>
+      <div class="fl"><label class="fl-lbl">Subject</label>
+        <select class="fi" style="cursor:pointer">
+          <option value="" disabled selected>SELECT A TOPIC</option>
+          <option>Order Inquiry</option><option>Sizing Help</option><option>Returns & Exchanges</option><option>Wholesale</option><option>Next Drop Info</option><option>Other</option>
+        </select>
+      </div>
+      <div class="fl"><label class="fl-lbl">Message</label><textarea class="fi ft" placeholder="Tell us what you need..."></textarea></div>
+      <button class="btn-send" onclick="toast('MESSAGE SENT — WE\'LL REPLY WITHIN 24H')">SEND MESSAGE →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ SIZE GUIDE ═══════════════ -->
+<div class="pg" id="pg-sizeguide">
+  <div style="max-width:700px;margin:0 auto;padding:72px 40px;border-top:1px solid var(--b1)">
+    <div style="font-family:var(--font-d);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--w4);margin-bottom:14px">HOOD™ — SIZING</div>
+    <h1 style="font-family:var(--font-d);font-size:clamp(24px,5vw,56px);text-transform:uppercase;letter-spacing:-.02em;line-height:1;margin-bottom:12px">SIZE GUIDE</h1>
+    <p style="font-size:13px;color:var(--w3);line-height:1.9;max-width:480px;margin-bottom:32px">HOOD hoodies are cut with a relaxed silhouette. If you're between sizes, size up for an oversized fit or stay true to size for a regular drape.</p>
+    <table class="sg-table">
+      <thead><tr><th>Size</th><th>Chest (cm)</th><th>Length (cm)</th><th>Sleeve (cm)</th><th>Shoulder (cm)</th></tr></thead>
+      <tbody>
+        <tr><td>XS</td><td>96–100</td><td>66</td><td>60</td><td>48</td></tr>
+        <tr><td>S</td><td>100–104</td><td>68</td><td>62</td><td>50</td></tr>
+        <tr><td>M</td><td>104–108</td><td>70</td><td>64</td><td>52</td></tr>
+        <tr><td>L</td><td>108–114</td><td>72</td><td>66</td><td>54</td></tr>
+        <tr><td>XL</td><td>114–120</td><td>74</td><td>68</td><td>56</td></tr>
+        <tr><td>XXL</td><td>120–128</td><td>76</td><td>70</td><td>58</td></tr>
+      </tbody>
+    </table>
+    <div style="margin-top:28px;padding:16px;background:var(--s1);border:1px solid var(--b1)">
+      <div style="font-family:var(--font-d);font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px">HOW TO MEASURE</div>
+      <p style="font-size:12px;color:var(--w3);line-height:1.8">Chest: Measure around the fullest part of your chest, keeping the tape horizontal. &nbsp;Length: From the highest point of the shoulder to the bottom hem. &nbsp;Sleeve: From the shoulder seam to the cuff.</p>
+    </div>
+    <button class="btn-out" style="margin-top:24px" onclick="go('shop')">← BACK TO SHOP</button>
+  </div>
+</div>
+
+<!-- ═══════════════ ACCOUNT ═══════════════ -->
+<div class="pg" id="pg-account">
+  <div class="acc-wrap">
+    <div class="acc-hdr">
+      <div><div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--w4);margin-bottom:6px">HOOD™ — ACCOUNT</div><div class="acc-h">MY ACCOUNT</div></div>
+      <button class="lnk-all" onclick="go('home')" style="font-size:10px">LOG OUT →</button>
+    </div>
+    <div class="acc-grid">
+      <div class="acc-sidebar">
+        <button class="acc-nav-btn on" onclick="showAccTab('orders',this)">Order History</button>
+        <button class="acc-nav-btn" onclick="showAccTab('profile',this)">Profile</button>
+        <button class="acc-nav-btn" onclick="showAccTab('wishlist',this)">Saved Items</button>
+        <button class="acc-nav-btn" onclick="go('sizeguide')">Size Guide</button>
+        <button class="acc-nav-btn" onclick="go('contact')">Support</button>
+      </div>
+      <div class="acc-content" id="acc-content"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ ORDER CONFIRM ═══════════════ -->
+<div class="pg" id="pg-confirm">
+  <div class="conf">
+    <div class="conf-check">✓</div>
+    <h1 class="conf-h">ORDER<br>CONFIRMED.</h1>
+    <div class="conf-id" id="conf-id">HOOD-00000</div>
+    <p class="conf-p">Your order is in. We'll send a confirmation to your email. Shipping within 2–4 business days from Marrakech.</p>
+    <button class="btn-cta" style="margin-top:8px" onclick="go('shop')">CONTINUE SHOPPING →</button>
+  </div>
+</div>
+
+<!-- CART DRAWER -->
+<div class="cb" id="cb" onclick="toggleCart()"></div>
+<div class="cd" id="cd">
+  <div class="cd-hdr">
+    <span class="cd-title">CART (<span id="cdCount">0</span>)</span>
+    <button class="cd-close" onclick="toggleCart()">×</button>
+  </div>
+  <div class="cd-body" id="cd-body">
+    <div class="cd-empty">
+      <div class="cd-empty-icon">[ ]</div>
+      <div class="cd-empty-txt">YOUR CART IS EMPTY.<br>START WITH ONE HOODIE.</div>
+      <button class="btn-cta" style="margin-top:12px;font-size:9px;padding:11px 22px" onclick="toggleCart();go('shop')">SHOP NOW →</button>
+    </div>
+  </div>
+  <div class="cd-foot" id="cd-foot" style="display:none">
+    <div class="cd-tot"><span>TOTAL</span><span class="cd-tot-v" id="cd-tot">0 MAD</span></div>
+    <button class="btn-co" onclick="checkout()">CHECKOUT →</button>
+  </div>
+</div>
+
+<div class="toast" id="toast-el">ADDED</div>
+
+<script>
+/* ═══════ DATA ═══════ */
+const SIZES=['XS','S','M','L','XL','XXL'];
+
+const PRODUCTS=[
+  // ── VOID SERIES ──
+  {id:1,name:'VOID CLASSIC',slug:'void-classic',collection:'VOID SERIES',color:'Obsidian Black',material:'380gsm French Terry',weight:'380gsm',fit:'Regular',price:490,oldPrice:null,isNew:true,isSale:false,
+   stock:{XS:3,S:8,M:12,L:5,XL:2,XXL:0},
+   desc:'The flagship. A 380gsm French Terry pullover with dropped shoulder construction and raw-finished kangaroo pocket. Designed to feel heavy on the shoulders — the way a hoodie should. Ribbed cuffs and hem. Double-needle stitching throughout.',
+   details:{Fabric:'380gsm French Terry',Origin:'Made in Morocco',Fit:'Regular — true to size',Wash:'30°C machine wash, inside out',Care:'Do not tumble dry'}},
+
+  {id:2,name:'VOID OVERSIZED',slug:'void-oversized',collection:'VOID SERIES',color:'Fog Grey',material:'380gsm French Terry',weight:'380gsm',fit:'Oversized',price:520,oldPrice:null,isNew:true,isSale:false,
+   stock:{XS:0,S:4,M:10,L:8,XL:6,XXL:3},
+   desc:'Extended cut with a calculated 380gsm weight and exaggerated drop shoulder. The oversized silhouette is intentional — not accidental. Boxy through the body, cropped at the sleeve. Pairs with everything.',
+   details:{Fabric:'380gsm French Terry',Origin:'Made in Morocco',Fit:'Oversized — size down for regular',Wash:'30°C machine wash',Care:'Reshape while damp'}},
+
+  {id:3,name:'VOID SPLIT-HEM',slug:'void-split-hem',collection:'VOID SERIES',color:'Ash Brown',material:'400gsm Heavyweight Cotton',weight:'400gsm',fit:'Regular',price:560,oldPrice:null,isNew:true,isSale:false,
+   stock:{XS:2,S:5,M:4,L:3,XL:0,XXL:0},
+   desc:'Our heaviest drop yet. 400gsm heavyweight cotton with side split seams and a structured, draped silhouette. Minimal external detail — the construction speaks. Printed interior neck label.',
+   details:{Fabric:'400gsm Heavyweight Cotton',Origin:'Made in Morocco',Fit:'Regular with side splits',Wash:'Cold wash only',Care:'Air dry flat'}},
+
+  {id:4,name:'VOID CROP',slug:'void-crop',collection:'VOID SERIES',color:'Bone White',material:'380gsm French Terry',weight:'380gsm',fit:'Cropped',price:460,oldPrice:null,isNew:false,isSale:false,
+   stock:{XS:5,S:9,M:7,L:0,XL:0,XXL:0},
+   desc:'Cropped at the hip. Still 380gsm. Same quality, different proportion. For those who know the difference between fashion and permanence. French Terry inside, brushed fleece surface.',
+   details:{Fabric:'380gsm French Terry',Origin:'Made in Morocco',Fit:'Cropped — size up for longer length',Wash:'30°C machine wash',Care:'Do not bleach'}},
+
+  // ── CORE ──
+  {id:5,name:'CORE CLASSIC',slug:'core-classic',collection:'CORE',color:'Pitch Black',material:'380gsm French Terry',weight:'380gsm',fit:'Regular',price:490,oldPrice:null,isNew:false,isSale:false,
+   stock:{XS:10,S:15,M:20,L:18,XL:12,XXL:5},
+   desc:'The one that started it all. Always in stock. Same spec since day one. When something is this right, you don\'t change it. The permanent, unremarkable, completely indispensable piece in the HOOD catalog.',
+   details:{Fabric:'380gsm French Terry',Origin:'Made in Morocco',Fit:'Regular — true to size',Wash:'30°C machine wash',Care:'Iron inside out on low heat'}},
+
+  {id:6,name:'CORE HEAVYWEIGHT',slug:'core-heavyweight',collection:'CORE',color:'Charcoal',material:'450gsm Loop Terry',weight:'450gsm',fit:'Regular',price:540,oldPrice:null,isNew:false,isSale:false,
+   stock:{XS:4,S:8,M:14,L:12,XL:7,XXL:2},
+   desc:'450gsm loop terry. Our heaviest permanent piece. Every wear feels like the first. The interior loop creates a soft microclimate against skin. External surface is flat and structured.',
+   details:{Fabric:'450gsm Loop Terry',Origin:'Made in Morocco',Fit:'Relaxed regular',Wash:'30°C cold wash only',Care:'Do not tumble dry'}},
+
+  {id:7,name:'CORE ZIP-UP',slug:'core-zip',collection:'CORE',color:'Midnight Navy',material:'380gsm French Terry',weight:'380gsm',fit:'Regular',price:510,oldPrice:null,isNew:false,isSale:false,
+   stock:{XS:6,S:10,M:16,L:14,XL:8,XXL:3},
+   desc:'Full-length YKK zipper. Same 380gsm French Terry. Ribbed collar stands when zipped, drapes when open. Two external pockets, one interior chest pocket. The everyday alternative.',
+   details:{Fabric:'380gsm French Terry',Origin:'Made in Morocco',Fit:'Regular — true to size',Zipper:'YKK brass',Wash:'30°C machine wash'}},
+
+  {id:8,name:'CORE QUARTER-ZIP',slug:'core-qzip',collection:'CORE',color:'Slate Grey',material:'380gsm French Terry',weight:'380gsm',fit:'Regular',price:500,oldPrice:null,isNew:false,isSale:false,
+   stock:{XS:5,S:9,M:12,L:10,XL:6,XXL:2},
+   desc:'Quarter-zip with a funnel neck that rises when closed. 380gsm base. Streamlined silhouette with a single chest pocket. Works as a layering piece or standalone.',
+   details:{Fabric:'380gsm French Terry',Origin:'Made in Morocco',Fit:'Regular — true to size',Zipper:'4cm YKK brass',Wash:'30°C machine wash'}},
+
+  // ── STATEMENT SERIES ──
+  {id:9,name:'STATEMENT ARCH',slug:'statement-arch',collection:'STATEMENT',color:'Obsidian Black',material:'380gsm French Terry',weight:'380gsm',fit:'Regular',price:520,oldPrice:null,isNew:true,isSale:false,
+   stock:{XS:3,S:7,M:10,L:8,XL:4,XXL:1},
+   desc:'HOOD ARCHED logo in tonal embroidery across the back. 380gsm base. The logo is raised — not printed — giving it tactile presence that fades correctly over time. Front chest hit in contrast stitching.',
+   details:{Fabric:'380gsm French Terry',Origin:'Made in Morocco',Fit:'Regular — true to size',Print:'Tonal back embroidery',Wash:'30°C cold wash inside out'}},
+
+  {id:10,name:'STATEMENT WORDMARK',slug:'statement-word',collection:'STATEMENT',color:'Off White',material:'380gsm French Terry',weight:'380gsm',fit:'Regular',price:510,oldPrice:null,isNew:false,isSale:false,
+   stock:{XS:4,S:8,M:10,L:6,XL:3,XXL:0},
+   desc:'Full HOOD WORDMARK across the chest in heavy puff ink. Off-white base makes the black graphic land hard. Puff application adds dimension — you can feel the letters. A statement piece that doesn\'t apologize.',
+   details:{Fabric:'380gsm French Terry',Origin:'Made in Morocco',Fit:'Regular',Print:'Puff ink chest print',Wash:'Cold wash only — do not iron on print'}},
+
+  {id:11,name:'STATEMENT CREST',slug:'statement-crest',collection:'STATEMENT',color:'Forest Green',material:'380gsm French Terry',weight:'380gsm',fit:'Regular',price:530,oldPrice:null,isNew:false,isSale:false,
+   stock:{XS:2,S:5,M:8,L:5,XL:2,XXL:0},
+   desc:'HOOD crest embroidery on the left chest and woven patch on the left sleeve. Forest green base with off-white thread. A subdued graphic approach — detail for those who look close.',
+   details:{Fabric:'380gsm French Terry',Origin:'Made in Morocco',Fit:'Regular',Detail:'Chest embroidery + sleeve patch',Wash:'30°C cold wash inside out'}},
+
+  {id:12,name:'STATEMENT GOTHIC',slug:'statement-gothic',collection:'STATEMENT',color:'Washed Black',material:'390gsm Stonewash Terry',weight:'390gsm',fit:'Regular',price:545,oldPrice:null,isNew:true,isSale:false,
+   stock:{XS:3,S:6,M:9,L:7,XL:3,XXL:1},
+   desc:'Gothic HOOD lettering screenprinted large on the back, small on the chest. 390gsm stonewashed base gives this piece depth that photography can\'t capture. The wash process means no two pieces are identical.',
+   details:{Fabric:'390gsm Stonewash Terry',Origin:'Made in Morocco',Fit:'Regular',Print:'Gothic screenprint',Wash:'Washed — colours will continue to fade naturally'}},
+
+  // ── WASHED EDITION ──
+  {id:13,name:'WASHED PULLOVER',slug:'washed-pull',collection:'WASHED',color:'Washed Indigo',material:'380gsm Garment-Washed Terry',weight:'380gsm',fit:'Regular',price:530,oldPrice:null,isNew:false,isSale:false,
+   stock:{XS:3,S:6,M:9,L:7,XL:4,XXL:1},
+   desc:'Garment-washed post-construction in a deep indigo bath. The wash process softens the hand-feel beyond standard French Terry. The colour is intentionally uneven — this is not a defect. Each piece is unique.',
+   details:{Fabric:'380gsm Garment-Washed Terry',Origin:'Made in Morocco',Fit:'Regular — may be 2–3cm shorter due to wash',Wash:'Cold wash — colours will continue to soften',Care:'Line dry only'}},
+
+  {id:14,name:'WASHED OVERDYE',slug:'washed-overdye',collection:'WASHED',color:'Overdyed Brown',material:'380gsm Overdyed Terry',weight:'380gsm',fit:'Oversized',price:550,oldPrice:null,isNew:true,isSale:false,
+   stock:{XS:2,S:4,M:7,L:5,XL:2,XXL:0},
+   desc:'A white base hoodie overdyed in a warm toffee-brown bath. The dyeing is done over the finished garment, so seams, pockets and panels absorb differently — creating a naturally broken-in palette.',
+   details:{Fabric:'380gsm Overdyed Terry',Origin:'Made in Morocco',Fit:'Oversized',Wash:'Cold wash only — overdye will continue to fade',Care:'Do not use detergent with brighteners'}},
+
+  {id:15,name:'WASHED ZIP-UP',slug:'washed-zip',collection:'WASHED',color:'Stone Grey',material:'380gsm Garment-Washed Terry',weight:'380gsm',fit:'Regular',price:540,oldPrice:null,isNew:false,isSale:false,
+   stock:{XS:1,S:5,M:8,L:6,XL:3,XXL:1},
+   desc:'Full-zip version of the Washed Pullover. Same garment-wash process, same YKK zipper hardware. The stone grey wash references military surplus — purposefully worn-looking from day one.',
+   details:{Fabric:'380gsm Garment-Washed Terry',Origin:'Made in Morocco',Fit:'Regular',Zipper:'YKK brass',Wash:'Cold wash only'}},
+
+  // ── ARCHIVE ──
+  {id:16,name:'ARC-001 ORIGINAL',slug:'arc-001',collection:'ARCHIVE',color:'Washed Black',material:'360gsm French Terry',weight:'360gsm',fit:'Regular',price:390,oldPrice:490,isNew:false,isSale:true,
+   stock:{XS:1,S:2,M:3,L:1,XL:0,XXL:0},
+   desc:'A reedition of our very first sample run. Same pattern, same grading, same 360gsm spec. Washed finish with intentional fading at seams. There are 70 units in this reedition. When they are gone, they are gone permanently.',
+   details:{Fabric:'360gsm French Terry',Origin:'Made in Morocco',Fit:'Regular — may run slightly large',Notes:'Reedition — 70 units only',Wash:'Cold wash only'}},
+
+  {id:17,name:'ARC-002 STONEWASH',slug:'arc-002',collection:'ARCHIVE',color:'Stone Grey',material:'360gsm Stonewash Terry',weight:'360gsm',fit:'Regular',price:420,oldPrice:520,isNew:false,isSale:true,
+   stock:{XS:0,S:1,M:2,L:0,XL:1,XXL:0},
+   desc:'Second archive reedition. Stonewashed to a muted grey-blue that no dye lot can reproduce consistently. Each unit ages differently. The fabric is lighter than current production — a window into where HOOD began.',
+   details:{Fabric:'360gsm Stonewash Terry',Origin:'Made in Morocco',Fit:'Regular — vintage sizing',Notes:'Final reedition — 40 units',Wash:'Cold wash only'}},
+
+  {id:18,name:'ARC-ZIP DENIM',slug:'arc-zip-denim',collection:'ARCHIVE',color:'Raw Denim Blue',material:'14oz Denim',weight:'14oz',fit:'Regular',price:650,oldPrice:800,isNew:false,isSale:true,
+   stock:{XS:0,S:1,M:1,L:0,XL:0,XXL:0},
+   desc:'Our most ambitious archive reedition. 14oz raw denim zip-up hoodie with selvedge trim at cuffs and hem. The construction took months. The result is a garment that will outlast anything in your wardrobe.',
+   details:{Fabric:'14oz Japanese Selvedge Denim',Origin:'Made in Morocco',Fit:'Regular',Zipper:'YKK no.5 brass',Notes:'Archive piece — 20 units only'}},
+
+  // ── ZIP-UP ──
+  {id:19,name:'CCF ZIP-UP',slug:'ccf-zip',collection:'ZIP-UP',color:'All Black',material:'380gsm French Terry',weight:'380gsm',fit:'Regular',price:510,oldPrice:null,isNew:false,isSale:false,
+   stock:{XS:4,S:8,M:12,L:10,XL:5,XXL:2},
+   desc:'The CCF (Core Construction Full-zip). A clean, unremarkable, perfectly executed full-zip hoodie. 380gsm body. No prints, no patches. Just the zip, the fabric, and the construction. For those who don\'t need to explain themselves.',
+   details:{Fabric:'380gsm French Terry',Origin:'Made in Morocco',Fit:'Regular',Zipper:'YKK full-length brass',Wash:'30°C machine wash'}},
+
+  {id:20,name:'VERITAS ZIP-UP',slug:'veritas-zip',collection:'ZIP-UP',color:'Ivory',material:'400gsm French Terry',weight:'400gsm',fit:'Regular',price:560,oldPrice:null,isNew:false,isSale:false,
+   stock:{XS:3,S:5,M:8,L:7,XL:4,XXL:1},
+   desc:'VERITAS — truth. Our premium zip-up in 400gsm ivory terry. The weight makes the zip-up format feel substantial, not thin. HOOD arc embroidered at back collar. No other branding.',
+   details:{Fabric:'400gsm French Terry',Origin:'Made in Morocco',Fit:'Regular',Zipper:'YKK brass',Wash:'30°C cold wash'}},
+
+  {id:21,name:'DÉVOT ZIP-UP',slug:'devot-zip',collection:'ZIP-UP',color:'Deep Brown',material:'400gsm Heavyweight Cotton',weight:'400gsm',fit:'Relaxed',price:580,oldPrice:null,isNew:true,isSale:false,
+   stock:{XS:2,S:4,M:7,L:5,XL:3,XXL:1},
+   desc:'The DÉVOT. Our most refined zip-up. 400gsm heavyweight cotton in a deep brown with tonal zipper. The collar height is designed to stand without looking stiff. Interior locker loop. Woven HOOD label at hem.',
+   details:{Fabric:'400gsm Heavyweight Cotton',Origin:'Made in Morocco',Fit:'Relaxed',Zipper:'Tonal YKK',Wash:'Cold wash only — do not tumble dry'}},
+
+  {id:22,name:'ARCHANGEL WASHED ZIP',slug:'archangel-zip',collection:'ZIP-UP',color:'Washed Grey',material:'380gsm Garment-Washed Terry',weight:'380gsm',fit:'Oversized',price:570,oldPrice:null,isNew:true,isSale:false,
+   stock:{XS:2,S:4,M:6,L:5,XL:2,XXL:0},
+   desc:'Full-zip version of the ARCHANGEL washed series. Deep garment-wash on a heavy French Terry base. The grey reads differently under every light. Oversized cut with dropped shoulder. Our best-looking zip-up to date.',
+   details:{Fabric:'380gsm Garment-Washed Terry',Origin:'Made in Morocco',Fit:'Oversized — size down',Zipper:'YKK brass',Wash:'Cold wash — colour will continue to develop'}},
+];
+
+// Derived data
+const COLLECTIONS=[...new Set(PRODUCTS.map(p=>p.collection))];
+
+/* ═══════ STATE ═══════ */
+let cart=[];
+let curF='all';
+let curSZ=null;
+let curSort='default';
+let curProd=null;
+let curSZ2=null;
+let curImg=0;
+
+/* ═══════ NAV ═══════ */
+function go(pg){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nav-lnk').forEach(l=>l.classList.remove('on'));
+  const el=document.getElementById('pg-'+pg);
+  if(el) el.classList.add('on');
+  const nl=document.getElementById('nl-'+pg);
+  if(nl) nl.classList.add('on');
+  window.scrollTo({top:0,behavior:'instant'});
+
+  if(pg==='shop') renderShop();
+  if(pg==='collections') renderCollections();
+  if(pg==='account') renderAccount();
+  if(pg==='home') populateHome();
+  injectFooters();
+}
+
+function colFilter(c){
+  curF=c;curSZ=null;
+  document.querySelectorAll('.fb').forEach(b=>{
+    b.classList.remove('on');
+    if(b.textContent.trim()===c) b.classList.add('on');
+  });
+  go('shop');
+}
+
+/* ═══════ CARD ═══════ */
+function makeCard(p){
+  const av=SIZES.filter(s=>p.stock[s]>0);
+  const sold=av.length===0;
+  const badge=sold?`<div class="pc-badge bs">SOLD OUT</div>`:
+    p.isSale?`<div class="pc-badge bl">SALE</div>`:
+    p.isNew?`<div class="pc-badge bn">NEW</div>`:
+    p.collection==='ARCHIVE'?`<div class="pc-badge ba">LAST SIZES</div>`:'';
+
+  const sqBtns=SIZES.filter(s=>p.stock[s]!==undefined).map(s=>
+    `<button class="sq${p.stock[s]===0?' oos':''}" onclick="event.stopPropagation();qAdd(${p.id},'${s}')" ${p.stock[s]===0?'disabled':''}>${s}</button>`
+  ).join('');
+
+  const bgCol={'VOID SERIES':'#0d0d0d','CORE':'#0f0e0c','STATEMENT':'#0a0c0a','WASHED':'#0d0c0a','ARCHIVE':'#0c0b10','ZIP-UP':'#0e0c0a'}[p.collection]||'#0c0c0c';
+  const pp=p.name.split(' ').slice(1).join(' ')||p.name;
+
+  return`<div class="pc" onclick="openDet(${p.id})">
+    <div class="pc-img">
+      ${badge}
+      <div class="pc-img-inner" style="background:${bgCol}">
+        <div class="pp">${pp}</div>
+      </div>
+      ${!sold?`<div class="pc-overlay">${sqBtns}</div>`:''}
+    </div>
+    <div class="pc-info">
+      <div>
+        <div class="pc-name">${p.name}</div>
+        <div class="pc-sub">${p.color} · ${p.collection}</div>
+      </div>
+      <div style="text-align:right">
+        ${p.oldPrice?`<div class="pc-price-old">${p.oldPrice} MAD</div>`:''}
+        <div class="pc-price">${p.price} MAD</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ═══════ HOME ═══════ */
+function populateHome(){
+  const feat=PRODUCTS.filter(p=>p.isNew).concat(PRODUCTS.filter(p=>!p.isNew&&p.collection==='VOID SERIES')).slice(0,4);
+  document.getElementById('home-feat').innerHTML=feat.map(makeCard).join('');
+}
+
+/* ═══════ SHOP ═══════ */
+function renderShop(){
+  let ps=[...PRODUCTS];
+  if(curF!=='all') ps=ps.filter(p=>p.collection.includes(curF)||(curF==='ZIP-UP'&&p.name.includes('ZIP')));
+  if(curSZ) ps=ps.filter(p=>p.stock[curSZ]>0);
+  if(curSort==='price-asc') ps.sort((a,b)=>a.price-b.price);
+  else if(curSort==='price-desc') ps.sort((a,b)=>b.price-a.price);
+  else if(curSort==='name') ps.sort((a,b)=>a.name.localeCompare(b.name));
+  document.getElementById('shopCt').textContent=ps.length+' PRODUCT'+(ps.length!==1?'S':'');
+  document.getElementById('shop-grid').innerHTML=ps.map(makeCard).join('');
+}
+
+function setF(f,btn){
+  curF=f;curSZ=null;
+  document.querySelectorAll('#fbar .fb').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  // clear size buttons
+  ['S','M','L','XL'].forEach(s=>{
+    const b=document.querySelector(`#fbar .fb[onclick*="setSZ('${s}'"]`);
+    if(b) b.classList.remove('on');
+  });
+  renderShop();
+}
+
+function setSZ(s,btn){
+  if(curSZ===s){curSZ=null;btn.classList.remove('on');}
+  else{
+    ['S','M','L','XL'].forEach(sz=>{const b=document.querySelector(`#fbar .fb[onclick*="setSZ('${sz}'"]`);if(b)b.classList.remove('on');});
+    curSZ=s;btn.classList.add('on');
+  }
+  renderShop();
+}
+
+function setSort(v){curSort=v;renderShop();}
+
+/* ═══════ DETAIL ═══════ */
+function openDet(id){
+  const p=PRODUCTS.find(x=>x.id===id);
+  if(!p) return;
+  curProd=p;curSZ2=null;curImg=0;
+
+  document.getElementById('det-coll').textContent=p.collection;
+  document.getElementById('det-name').textContent=p.name;
+
+  const priceEl=document.getElementById('det-price');
+  priceEl.innerHTML=p.oldPrice
+    ?`<span>${p.price} MAD</span><span class="det-oldprice">${p.oldPrice} MAD</span>`
+    :`${p.price} MAD`;
+
+  const bgCol={'VOID SERIES':'#0d0d0d','CORE':'#0f0e0c','STATEMENT':'#0a0c0a','WASHED':'#0d0c0a','ARCHIVE':'#0c0b10','ZIP-UP':'#0e0c0a'}[p.collection]||'#0c0c0c';
+  document.getElementById('det-main').innerHTML=`<div style="width:100%;height:100%;background:${bgCol};display:flex;align-items:center;justify-content:center;"><div class="pp" style="font-size:clamp(20px,5vw,60px)">${p.name}</div></div>`;
+
+  // Thumbs (simulate 3 images)
+  const thumbLabels=['FRONT','BACK','DETAIL'];
+  document.getElementById('det-thumbs').innerHTML=thumbLabels.map((l,i)=>
+    `<div class="det-thumb${i===0?' on':''}" onclick="selImg(${i})" style="background:${bgCol}">
+      <span style="font-family:var(--font-d);font-size:7px;color:rgba(242,237,230,.35);letter-spacing:.1em;text-transform:uppercase">${l}</span>
+    </div>`
+  ).join('');
+
+  const attrs=[['Color',p.color],['Material',p.material],['Weight',p.weight],['Fit',p.fit],['Collection',p.collection]];
+  document.getElementById('det-attrs').innerHTML=attrs.map(([k,v])=>`<div class="det-row"><span class="det-lbl">${k}</span><span class="det-val">${v}</span></div>`).join('');
+
+  const stockSizes=SIZES.filter(s=>p.stock[s]!==undefined);
+  document.getElementById('sz-grid').innerHTML=stockSizes.map(s=>`
+    <button class="sz-btn${p.stock[s]===0?' oos':''}" id="szb-${s}"
+      onclick="${p.stock[s]>0?`selSZ('${s}')`:'void(0)'}" ${p.stock[s]===0?'disabled':''}>
+      ${s}
+    </button>`).join('');
+
+  document.getElementById('sz-err').style.display='none';
+  document.getElementById('btn-atc').disabled=false;
+  document.getElementById('btn-atc').textContent='ADD TO CART →';
+
+  document.getElementById('det-desc').textContent=p.desc;
+  document.getElementById('det-spec').innerHTML=Object.entries(p.details).map(([k,v])=>
+    `<div class="det-spec-row"><span class="det-spec-k">${k}</span><span class="det-spec-v">${v}</span></div>`
+  ).join('');
+
+  go('detail');
+}
+
+function selImg(i){
+  curImg=i;
+  document.querySelectorAll('.det-thumb').forEach((t,idx)=>t.classList.toggle('on',idx===i));
+}
+
+function selSZ(s){
+  curSZ2=s;
+  document.querySelectorAll('.sz-btn').forEach(b=>b.classList.remove('on'));
+  const btn=document.getElementById('szb-'+s);
+  if(btn) btn.classList.add('on');
+  document.getElementById('sz-err').style.display='none';
+}
+
+function doAtc(){
+  if(!curSZ2){document.getElementById('sz-err').style.display='block';return;}
+  addToCart(curProd,curSZ2);
+}
+
+/* ═══════ QUICK ADD ═══════ */
+function qAdd(id,sz){
+  const p=PRODUCTS.find(x=>x.id===id);
+  if(p) addToCart(p,sz);
+}
+
+/* ═══════ CART ═══════ */
+function addToCart(p,sz){
+  const ex=cart.find(i=>i.id===p.id&&i.sz===sz);
+  if(ex) ex.qty++;
+  else cart.push({id:p.id,name:p.name,price:p.price,color:p.color,sz,qty:1});
+  updateCart();
+  toast(`${p.name} / ${sz} ADDED TO CART`);
+}
+
+function rmCart(i){cart.splice(i,1);updateCart();}
+function qtyCart(i,d){cart[i].qty=Math.max(1,cart[i].qty+d);updateCart();}
+
+function updateCart(){
+  const count=cart.reduce((s,i)=>s+i.qty,0);
+  const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  document.getElementById('cCount').textContent=count;
+  document.getElementById('cdCount').textContent=count;
+  document.getElementById('cd-tot').textContent=total+' MAD';
+
+  if(!cart.length){
+    document.getElementById('cd-body').innerHTML=`<div class="cd-empty"><div class="cd-empty-icon">[ ]</div><div class="cd-empty-txt">YOUR CART IS EMPTY.<br>START WITH ONE HOODIE.</div><button class="btn-cta" style="margin-top:12px;font-size:9px;padding:11px 22px" onclick="toggleCart();go('shop')">SHOP NOW →</button></div>`;
+    document.getElementById('cd-foot').style.display='none';
+  } else {
+    document.getElementById('cd-foot').style.display='block';
+    document.getElementById('cd-body').innerHTML=cart.map((it,i)=>`
+      <div class="ci">
+        <div class="ci-img">HOOD</div>
+        <div>
+          <div class="ci-name">${it.name}</div>
+          <div class="ci-meta">${it.color} / ${it.sz}</div>
+          <div class="ci-qty">
+            <button class="qb" onclick="qtyCart(${i},-1)">−</button>
+            <span class="qn">${it.qty}</span>
+            <button class="qb" onclick="qtyCart(${i},1)">+</button>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+          <span class="ci-p">${it.price*it.qty} MAD</span>
+          <button class="ci-rm" onclick="rmCart(${i})">×</button>
+        </div>
+      </div>`).join('');
+  }
+}
+
+function toggleCart(){
+  document.getElementById('cd').classList.toggle('on');
+  document.getElementById('cb').classList.toggle('on');
+}
+
+function checkout(){
+  toggleCart();
+  cart=[];
+  updateCart();
+  const orderNum='HOOD-'+String(Math.floor(Math.random()*90000)+10000);
+  document.getElementById('conf-id').textContent=orderNum;
+  go('confirm');
+}
+
+/* ═══════ COLLECTIONS PAGE ═══════ */
+function renderCollections(){
+  const colls=[
+    {key:'VOID SERIES',tag:'Seasonal Drop — 2026',title:'VOID SERIES 002'},
+    {key:'CORE',tag:'Permanent Collection',title:'CORE COLLECTION'},
+    {key:'STATEMENT',tag:'Graphic Series',title:'STATEMENT SERIES'},
+    {key:'WASHED',tag:'Washed Finishes',title:'WASHED EDITION'},
+    {key:'ZIP-UP',tag:'Full & Quarter Zips',title:'ZIP-UP SERIES'},
+    {key:'ARCHIVE',tag:'Reedition — Last Sizes',title:'ARCHIVE REEDITION'},
+  ];
+  document.getElementById('coll-sections').innerHTML=colls.map(c=>{
+    const ps=PRODUCTS.filter(p=>p.collection===c.key);
+    return`<div style="padding:52px 40px;border-bottom:1px solid var(--b1)">
+      <div class="sec-hdr" style="margin-bottom:28px">
+        <div><div class="sec-label" style="margin-bottom:5px">${c.tag}</div><div class="sec-title">${c.title}</div></div>
+        <button class="lnk-all" onclick="colFilter('${c.key}')">SHOP ${c.key.split(' ')[0]} →</button>
+      </div>
+      <div class="pg-grid pg-grid-4">${ps.map(makeCard).join('')}</div>
+    </div>`;
+  }).join('');
+}
+
+/* ═══════ ACCOUNT ═══════ */
+function renderAccount(){
+  showAccTab('orders',null);
+}
+function showAccTab(tab,btn){
+  document.querySelectorAll('.acc-nav-btn').forEach(b=>b.classList.remove('on'));
+  if(btn) btn.classList.add('on');
+  const el=document.getElementById('acc-content');
+  if(tab==='orders'){
+    const orders=[
+      {id:'HOOD-48221',date:'14 Mar 2026',items:'VOID CLASSIC / M · CORE ZIP-UP / L',total:'1000 MAD',status:'delivered'},
+      {id:'HOOD-47189',date:'02 Feb 2026',items:'STATEMENT ARCH / M',total:'520 MAD',status:'delivered'},
+      {id:'HOOD-46004',date:'18 Jan 2026',items:'CORE HEAVYWEIGHT / L',total:'540 MAD',status:'delivered'},
+      {id:'HOOD-51001',date:'20 Mar 2026',items:'DÉVOT ZIP-UP / M',total:'580 MAD',status:'confirmed'},
+    ];
+    el.innerHTML=`<div class="acc-sec-h">ORDER HISTORY</div>`+
+      orders.map(o=>`<div class="order-row">
+        <div><div class="order-id">${o.id}</div><div style="font-size:10px;color:var(--w4);margin-top:3px">${o.date}</div></div>
+        <div style="font-size:11px;color:var(--w3)">${o.items}</div>
+        <div style="font-family:var(--font-d);font-size:12px">${o.total}</div>
+        <div><span class="order-status os-${o.status}">${o.status.toUpperCase()}</span></div>
+      </div>`).join('');
+  } else if(tab==='profile'){
+    el.innerHTML=`<div class="acc-sec-h">PROFILE</div>
+      <div class="fl"><label class="fl-lbl">Name</label><input class="fi" value="Alex Tazi"/></div>
+      <div class="fl"><label class="fl-lbl">Email</label><input class="fi" type="email" value="alex@example.com"/></div>
+      <div class="fl"><label class="fl-lbl">City</label><input class="fi" value="Marrakech"/></div>
+      <button class="btn-cta" style="font-size:10px;padding:12px 24px;margin-top:4px">SAVE CHANGES →</button>`;
+  } else if(tab==='wishlist'){
+    const saved=PRODUCTS.filter(p=>p.isNew).slice(0,4);
+    el.innerHTML=`<div class="acc-sec-h">SAVED ITEMS</div>
+      <div class="pg-grid pg-grid-4" style="background:var(--b1)">${saved.map(makeCard).join('')}</div>`;
+  }
+}
+
+/* ═══════ FOOTER INJECTION ═══════ */
+function makeFooter(){
+  return`<footer class="foot">
+    <div><div class="foot-logo">HOOD™</div><p class="foot-tag">One brand. One product. The hoodie. Nothing else.</p></div>
+    <div><div class="foot-h">Navigate</div>
+      <button class="foot-lnk" onclick="go('shop')">Shop All</button>
+      <button class="foot-lnk" onclick="go('collections')">Collections</button>
+      <button class="foot-lnk" onclick="go('about')">About HOOD</button>
+      <button class="foot-lnk" onclick="go('contact')">Contact</button>
+    </div>
+    <div><div class="foot-h">Info</div>
+      <button class="foot-lnk" onclick="go('sizeguide')">Sizing Guide</button>
+      <button class="foot-lnk">Shipping & Returns</button>
+      <button class="foot-lnk">Care Instructions</button>
+      <button class="foot-lnk">FAQ</button>
+    </div>
+    <div><div class="foot-h">Follow</div>
+      <button class="foot-lnk">Instagram</button>
+      <button class="foot-lnk">TikTok</button>
+      <button class="foot-lnk">Pinterest</button>
+    </div>
+  </footer>
+  <div class="foot-bot">
+    <span class="foot-cp">© 2026 HOOD™ — All rights reserved</span>
+    <span class="foot-cp">Marrakech, Morocco</span>
+  </div>`;
+}
+function injectFooters(){
+  ['home-foot','shop-foot','coll-foot','about-foot'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el&&!el.innerHTML) el.innerHTML=makeFooter();
+  });
+}
+
+/* ═══════ TOAST ═══════ */
+let toastT;
+function toast(msg){
+  const el=document.getElementById('toast-el');
+  el.textContent=msg;el.classList.add('on');
+  clearTimeout(toastT);
+  toastT=setTimeout(()=>el.classList.remove('on'),2800);
+}
+
+/* ═══════ INIT ═══════ */
+populateHome();
+injectFooters();
+</script>
+</body>
+</html>

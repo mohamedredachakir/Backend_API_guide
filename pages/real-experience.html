@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Chapters real experience: production mindset for Laravel API juniors." />
+    <title>Real Experience Chapters | Darija Laravel API Docs</title>
+    <link rel="stylesheet" href="../assets/css/main.css" />
+    <link rel="stylesheet" href="../assets/css/sidebar.css" />
+    <link rel="stylesheet" href="../assets/css/content.css" />
+    <link rel="stylesheet" href="../assets/css/code.css" />
+</head>
+
+<body>
+    <div class="layout">
+        <aside class="sidebar" data-sidebar>
+            <div class="brand">
+                <p class="brand-title">Darija Laravel API Docs</p>
+                <p class="brand-sub">Real Experience Chapters: واش كيوقع ف production بالصح</p>
+                <span class="badge">Senior Notes</span>
+            </div>
+            <div class="search-wrap">
+                <input class="search-input" data-nav-search type="search" placeholder="qelleb 3la chapter..." />
+            </div>
+            <nav>
+                <ul class="nav-list">
+                    <li data-search-text="landing home"><a class="nav-link" href="../index.html"><span>🏠
+                                Landing</span><span class="level-badge level-beginner">Start</span></a></li>
+                    <li data-search-text="teacher course"><a class="nav-link" href="teacher-course.html"><span>🎓
+                                Teacher Course</span><span class="level-badge level-beginner">Path</span></a></li>
+                    <li data-search-text="real experience chapters"><a class="nav-link"
+                            href="real-experience.html"><span>🧠 Real Experience</span><span
+                                class="level-badge level-mid">Deep</span></a></li>
+                    <li data-search-text="intro"><a class="nav-link" href="intro.html"><span>📖 Intro API</span><span
+                                class="level-badge level-beginner">مبتدئ</span></a></li>
+                    <li data-search-text="setup"><a class="nav-link" href="setup.html"><span>⚙️ Setup</span><span
+                                class="level-badge level-beginner">مبتدئ</span></a></li>
+                    <li data-search-text="security"><a class="nav-link" href="middleware.html"><span>🛡️
+                                Middleware</span><span class="level-badge level-mid">متوسط</span></a></li>
+                    <li data-search-text="testing"><a class="nav-link" href="testing-pest.html"><span>🧪 Testing
+                                Pest</span><span class="level-badge level-mid">متوسط</span></a></li>
+                    <li data-search-text="glossary"><a class="nav-link" href="glossary.html"><span>📖
+                                Glossary</span><span class="level-badge level-beginner">مبتدئ</span></a></li>
+                </ul>
+            </nav>
+            <footer class="nav-foot">هاد الصفحة معمولة باش تفهم الواقع ديال الخدمة فالشركات.</footer>
+        </aside>
+
+        <div class="scrim" data-scrim></div>
+
+        <main class="main-shell">
+            <header class="topbar">
+                <button class="menu-btn" data-menu-btn type="button">Menu</button>
+                <strong>Real Experience</strong>
+            </header>
+            <div class="content">
+                <section class="hero fade-in">
+                    <p class="eyebrow">Production Chapters</p>
+                    <h1>Chapters Zyada Mn Real Experience</h1>
+                    <p>
+                        هاد chapters مضافة من تجربة حقيقية ديال production: bugs اللي كيوقعو بزاف،
+                        decisions اللي كتفرق بين API صغيرة و API محترمة، وكيفاش تخدم مع فريق بلا chaos.
+                    </p>
+                </section>
+
+                <section class="article">
+                    <article class="block fade-in">
+                        <h2>Chapter 13 - Logging & Monitoring b logic</h2>
+                        <p>
+                            فالحقيقة، أول حاجة كتحتاجها ملي كاين bug فproduction هي logs واضحة.
+                            خاص كل request يكون عندو request id، و errors خاصهم context.
+                        </p>
+                        <ul>
+                            <li>Log level واضح: info / warning / error</li>
+                            <li>ما تlogish passwords ولا tokens</li>
+                            <li>جمع logs + metrics + alerting فdashboard وحدة</li>
+                        </ul>
+                    </article>
+
+                    <article class="block fade-in">
+                        <h2>Chapter 14 - Pagination, Filtering, Sorting</h2>
+                        <p>
+                            API بلا pagination كتطيح فالperformance بسرعة. خاصك من البداية تحط
+                            contract واضح للquery params.
+                        </p>
+                        <pre><code class="language-text">GET /api/v1/products?page=1&per_page=20&sort=-created_at&category=tech</code></pre>
+                        <div class="callout callout-note">ديما حدد max per_page باش ما يجيكش حمل كبير.</div>
+                    </article>
+
+                    <article class="block fade-in">
+                        <h2>Chapter 15 - Caching b wa3i</h2>
+                        <p>
+                            caching كتسرع API ولكن إلا مادرتيهاش بوعي كتجيب bugs صعيبة.
+                            بدا ب read-heavy endpoints بحال categories و public products.
+                        </p>
+                        <ul>
+                            <li>استعمل keys واضحة: <code>products:list:{page}:{filters}</code></li>
+                            <li>Invalidate cache ملي كاين update/create/delete</li>
+                            <li>TTL قصير فالأول حتى تتأكد من السلوك</li>
+                        </ul>
+                    </article>
+
+                    <article class="block fade-in">
+                        <h2>Chapter 16 - Real Incidents (war stories)</h2>
+                        <p>
+                            مثال واقعي: checkout endpoint كان كيعطي duplicate orders حيث user ضغط 2 مرات.
+                            الحل ماشي غير disable button فالfrontend، الحل الحقيقي idempotency key فbackend.
+                        </p>
+                        <ul>
+                            <li>زيد unique key لكل checkout attempt</li>
+                            <li>إلا نفس key تكررات رجع نفس النتيجة</li>
+                            <li>كتب test case خاص بهاد السيناريو</li>
+                        </ul>
+                    </article>
+
+                    <article class="block fade-in">
+                        <h2>Chapter 17 - Team Workflow & Code Review</h2>
+                        <p>
+                            فالخدمة، الجودة كتجي من process زوين:
+                            branch naming واضح، PR صغير، review فيه reasoning ماشي comments عامة.
+                        </p>
+                        <ol>
+                            <li>PR خاصو يكون صغير وسهل المراجعة</li>
+                            <li>أي logic business جديد خاصو tests</li>
+                            <li>الـ reviewer يشوف correctness + security + readability</li>
+                        </ol>
+                    </article>
+
+                    <article class="block fade-in">
+                        <h2>Chapter 18 - Deploy, Rollback, After Deploy Checks</h2>
+                        <p>
+                            deploy ماشي آخر خطوة، هو بداية المراقبة.
+                            دير checklist قصيرة بعد كل deploy باش تتأكد كلشي stable.
+                        </p>
+                        <ul>
+                            <li>health endpoint checks</li>
+                            <li>error rate monitoring</li>
+                            <li>queue backlog monitoring</li>
+                            <li>rollback plan حاضر قبل deploy</li>
+                        </ul>
+                    </article>
+
+                    <article class="block fade-in">
+                        <h2>Assignment Real-World</h2>
+                        <p>
+                            خذ endpoint ديال orders وزيد ليه:
+                            pagination + filtering + logs context + cache + 2 tests incidents.
+                            هاد assignment كيحطك فجو حقيقي ديال production.
+                        </p>
+                    </article>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="../assets/js/navigation.js"></script>
+    <script src="../assets/js/search.js"></script>
+    <script src="../assets/js/highlight.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="كورس Laravel API بالدارجة للمبتدئين: مسار تدريجي من الصفر حتى مستوى مزيان فالـ backend." />
+    <title>Teacher Course | Darija Laravel API Docs</title>
+    <link rel="stylesheet" href="../assets/css/main.css" />
+    <link rel="stylesheet" href="../assets/css/sidebar.css" />
+    <link rel="stylesheet" href="../assets/css/content.css" />
+    <link rel="stylesheet" href="../assets/css/code.css" />
+</head>
+
+<body>
+    <div class="top-strip">
+        <div class="top-strip-track">
+            <span>Teacher Edition</span>
+            <span>Laravel API Masterclass</span>
+            <span>مسار واضح من الصفر</span>
+            <span>دارجة بسيطة + تطبيق عملي</span>
+            <span>Teacher Edition</span>
+            <span>Laravel API Masterclass</span>
+            <span>مسار واضح من الصفر</span>
+            <span>دارجة بسيطة + تطبيق عملي</span>
+        </div>
+    </div>
+
+    <div class="layout">
+        <aside class="sidebar" data-sidebar>
+            <div class="brand">
+                <p class="brand-title">Darija Laravel API Docs</p>
+                <p class="brand-sub">مسار الأستاذ: كورس backend كامل من الصفر</p>
+                <span class="badge">One Guided Solution</span>
+            </div>
+            <div class="search-wrap">
+                <input class="search-input" data-nav-search type="search" placeholder="qelleb 3la lesson..." />
+            </div>
+            <nav>
+                <ul class="nav-list">
+                    <li data-search-text="landing home"><a class="nav-link" href="../index.html"><span>🏠
+                                Landing</span><span class="level-badge level-beginner">Start</span></a></li>
+                    <li data-search-text="teacher masterclass"><a class="nav-link" href="teacher-course.html"><span>🎓
+                                Teacher Course</span><span class="level-badge level-beginner">Path</span></a></li>
+                    <li data-search-text="real experience production chapters"><a class="nav-link"
+                            href="real-experience.html"><span>🧠 Real Experience</span><span
+                                class="level-badge level-mid">Deep</span></a></li>
+                    <li data-search-text="intro"><a class="nav-link" href="intro.html"><span>📖 Intro API</span><span
+                                class="level-badge level-beginner">مبتدئ</span></a></li>
+                    <li data-search-text="setup"><a class="nav-link" href="setup.html"><span>⚙️ Setup</span><span
+                                class="level-badge level-beginner">مبتدئ</span></a></li>
+                    <li data-search-text="structure"><a class="nav-link" href="structure.html"><span>🏗️
+                                Structure</span><span class="level-badge level-beginner">مبتدئ</span></a></li>
+                    <li data-search-text="routing"><a class="nav-link" href="routing.html"><span>🛣️ Routing</span><span
+                                class="level-badge level-beginner">مبتدئ</span></a></li>
+                    <li data-search-text="controllers"><a class="nav-link" href="controllers.html"><span>🎛️
+                                Controllers</span><span class="level-badge level-mid">متوسط</span></a></li>
+                    <li data-search-text="models"><a class="nav-link" href="models-migrations.html"><span>🧱 Models &
+                                Migrations</span><span class="level-badge level-mid">متوسط</span></a></li>
+                    <li data-search-text="requests"><a class="nav-link" href="requests-responses.html"><span>📨 Requests
+                                & Responses</span><span class="level-badge level-mid">متوسط</span></a></li>
+                    <li data-search-text="auth"><a class="nav-link" href="auth-sanctum.html"><span>🔐 Auth
+                                Sanctum</span><span class="level-badge level-mid">متوسط</span></a></li>
+                    <li data-search-text="middleware"><a class="nav-link" href="middleware.html"><span>🛡️
+                                Middleware</span><span class="level-badge level-mid">متوسط</span></a></li>
+                    <li data-search-text="queues"><a class="nav-link" href="queues.html"><span>📬 Queues</span><span
+                                class="level-badge level-advanced">متقدم</span></a></li>
+                    <li data-search-text="events"><a class="nav-link" href="events-listeners.html"><span>📡
+                                Events</span><span class="level-badge level-advanced">متقدم</span></a></li>
+                    <li data-search-text="testing"><a class="nav-link" href="testing-pest.html"><span>🧪 Testing
+                                Pest</span><span class="level-badge level-mid">متوسط</span></a></li>
+                    <li data-search-text="swagger"><a class="nav-link" href="swagger-docs.html"><span>📄 Swagger
+                                Docs</span><span class="level-badge level-mid">متوسط</span></a></li>
+                    <li data-search-text="postman"><a class="nav-link" href="postman-demo.html"><span>🚀 Postman
+                                Demo</span><span class="level-badge level-beginner">مبتدئ</span></a></li>
+                    <li data-search-text="glossary"><a class="nav-link" href="glossary.html"><span>📖
+                                Glossary</span><span class="level-badge level-beginner">مبتدئ</span></a></li>
+                </ul>
+            </nav>
+            <footer class="nav-foot">النصيحة: module واحد فالنهار + نهار ديال مراجعة كل سيمانة.</footer>
+        </aside>
+
+        <div class="scrim" data-scrim></div>
+
+        <main class="main-shell">
+            <header class="topbar">
+                <button class="menu-btn" data-menu-btn type="button">Menu</button>
+                <strong>Teacher Course</strong>
+            </header>
+            <div class="progress-track">
+                <div class="progress-fill" data-progress-fill></div>
+            </div>
+
+            <div class="content">
+                <section class="hero fade-in">
+                    <p class="eyebrow">Masterclass Teacher Path</p>
+                    <h1>Laravel API Course: One Solution Mn Zero l Pro</h1>
+                    <p>
+                        هادا هو المسار الرسمي ديال الكورس: مشروع واحد، قواعد واضحة، وتنظيم ثابت.
+                        الهدف هو أنك تتعلم كيفاش تبني API مزيانة ومفهومة، ماشي غير كيفاش تخدم endpoint.
+                        كل module فيه الهدف، شرح مبسط بالدارجة، كود عملي، test صغير، وأخطاء شائعة خاصك تتفاداها.
+                    </p>
+                    <div class="course-kpi">
+                        <div class="kpi-box">
+                            <p class="kpi-label">المدة</p>
+                            <p class="kpi-value">4 حتى 6 سيمانات</p>
+                        </div>
+                        <div class="kpi-box">
+                            <p class="kpi-label">الوحدات</p>
+                            <p class="kpi-value">12 Modules</p>
+                        </div>
+                        <div class="kpi-box">
+                            <p class="kpi-label">المشروع</p>
+                            <p class="kpi-value">Store API</p>
+                        </div>
+                        <div class="kpi-box">
+                            <p class="kpi-label">النتيجة</p>
+                            <p class="kpi-value">Portfolio جاهز</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="article">
+                    <article class="block fade-in">
+                        <h2>قبل ما تبدا: شنو خاصك تكون عارف؟</h2>
+                        <ul>
+                            <li>PHP basics: variables, arrays, functions, loops</li>
+                            <li>مفهوم بسيط ديال database tables</li>
+                            <li>مفهوم basic ديال Git (add/commit)</li>
+                            <li>ماشي ضروري تكون خبير، المهم تكون عندك الأساس</li>
+                        </ul>
+                        <div class="callout callout-note">إلا ناقصك شي أساس، راجع intro + glossary ومن بعد رجع لهنا.
+                        </div>
+                    </article>
+
+                    <article class="block fade-in">
+                        <h2>Weekly Learning Plan (سهل ومطبق)</h2>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Week</th>
+                                        <th>Focus</th>
+                                        <th>Output</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>API basics + setup + structure</td>
+                                        <td>Project base خدام</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>routing + controllers + models</td>
+                                        <td>CRUD endpoints</td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td>validation + auth + middleware</td>
+                                        <td>secured API flow</td>
+                                    </tr>
+                                    <tr>
+                                        <td>4</td>
+                                        <td>queues + events + testing</td>
+                                        <td>stable tested features</td>
+                                    </tr>
+                                    <tr>
+                                        <td>5</td>
+                                        <td>docs + postman + release prep</td>
+                                        <td>ready portfolio API</td>
+                                    </tr>
+                                    <tr>
+                                        <td>6</td>
+                                        <td>real experience chapters</td>
+                                        <td>production mindset</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </article>
+
+                    <article class="block fade-in">
+                        <h2>شنو غادي تتعلم بهاد الكورس؟</h2>
+                        <ul>
+                            <li>كيفاش تصمم API contract واضح بين backend و frontend</li>
+                            <li>كيفاش تنظم المشروع باش ما يتخلطش من بعد</li>
+                            <li>كيفاش تحمي routes وتخدم auth/authorization بالطريقة الصحيحة</li>
+                            <li>كيفاش تكتب tests اللي فعلا كيحميك من bugs</li>
+                            <li>كيفاش توثق API بطريقة الفريق كامل يقدر يخدم بيها</li>
+                        </ul>
+                    </article>
+
+                    <article class="block fade-in">
+                        <h2>القواعد ديال الأستاذ قبل ما تبدا</h2>
+                        <ol>
+                            <li>فهم علاش قبل كيفاش</li>
+                            <li>ما تدوزش step حتى تكمّل اللي قبل منو</li>
+                            <li>أي endpoint جديد خاصو validation + test</li>
+                            <li>خدم naming واضح وثابت فكل المشروع</li>
+                            <li>السرعة مهمة، ولكن الجودة أهم</li>
+                        </ol>
+                    </article>
+
+                    <article class="block fade-in">
+                        <h2>Phase 0 - Project Vision</h2>
+                        <p>
+                            غادي نبنيو API ديال متجر صغير: users، auth، products، cart، orders.
+                            علاش هاد المشروع؟ حيت فيه بزاف ديال المفاهيم الحقيقية: CRUD، auth، validation،
+                            stock rules، background jobs، tests، docs. إلا فهمتي هاد المشروع، تقدر تطبق نفس
+                            المنهج فـ أي domain آخر.
+                        </p>
+                        <div class="callout callout-note">قاعدة ذهبية: ما تحفظش الكود، فهم علاش كتبناه بهاد الطريقة.
+                        </div>
+                    </article>
+
+                    <article class="block fade-in">
+                        <h2>Module 1 - API Fundamentals b clarity</h2>
+                        <ul>
+                            <li><strong>الهدف:</strong> تفهم lifecycle ديال request من client حتى response.</li>
+                            <li><strong>الفكرة:</strong> REST هو اتفاق باش API تبقى واضحة ومتوقعة.</li>
+                            <li><strong>النتيجة:</strong> endpoint <code>GET /api/health</code> كيرجع response موحد.
+                            </li>
+                        </ul>
+                        <pre><code class="language-php">Route::get('/health', fn () => response()->json([
+    'status' => 'ok',
+    'service' => 'darija-store-api',
+    'time' => now()->toIso8601String(),
+]));</code></pre>
+                        <div class="callout callout-tip">ديما رجع JSON بنفس البنية باش frontend ما يتكرفسش.</div>
+                    </article>
+
+                    <article class="block fade-in">
+                        <h2>Module 2 - Setup professional</h2>
+                        <p>
+                            هنا ما غانكتافيوش ب "خدام". بغينا setup يقدر يكبر معاك:
+                            env نقي، migrations متتبعين، وعادة التست من النهار الأول.
+                        </p>
+                        <pre><code class="language-bash">composer create-project laravel/laravel store-api
+cd store-api
+php artisan key:generate
+php artisan migrate
+php artisan serve</code></pre>
+                        <ul>
+                            <li>سمي database بطريقة واضحة: <code>store_api_dev</code></li>
+                            <li>دير أول commit غير للstructure</li>
+                            <li>README فيه خطوات التشغيل والافتراضات</li>
+                        </ul>
+                    </article>
+
+                    <article class="block fade-in">
+                        <h2>Module 3 - Architecture dyal teacher</h2>
+                        <p>
+                            خليه controller خفيف. منطق الخدمة الكبير ديرو فـ services.
+                            data access يكون منظم بـ models + scopes. هاد pattern كيحمي المشروع من chaos منين كيكبر.
+                        </p>
+                        <div class="kv">
+                            <div class="kv-row"><strong>Controller</strong><span>كيدخل request وكيخرج response</span>
+                            </div>
+                            <div class="kv-row"><strong>Service</strong><span>فيه business rules بحال discount و stock
+                                    policy</span></div>
+                            <div class="kv-row"><strong>Model</strong><span>relationships و query scopes</span></div>
+                            <div class="kv-row"><strong>Request</strong><span>validation و رسائل الأخطاء</span></div>
+                        </div>
+                    </article>
+
+                    <article class="block fade-in">
+                        <h2>Module 4 - Routing + resource contract</h2>
+                        <p>routes خاصها تكون مفهومة. إلا endpoint معقد، غالبا design ديالك معقد.</p>
+                        <pre><code class="language-php">Route::prefix('v1')->group(function () {
+    Route::post('/register', [AuthController::class, 'register']);
+    Route::post('/login', [AuthController::class, 'login']);
+
+    Route::middleware('auth:sanctum')->group(function () {
+        Route::apiResource('/products', ProductController::class);
+        Route::post('/orders', [OrderController::class, 'store']);
+    });
+});</code></pre>
+                        <div class="callout callout-warn">ما تخلطش versioned routes و non-versioned routes فنفس API.
+                        </div>
+                    </article>
+
+                    <article class="block fade-in">
+                        <h2>Module 5 - Data modeling (Products, Orders, Cart)</h2>
+                        <p>
+                            بلا data model صحيح، backend كامل كيتخربق. هنا كنحددو entities وعلاقتهم بوضوح:
+                            user عندو بزاف orders، order فيها items، وproduct كتربط ب orderItems.
+                        </p>
+                        <pre><code class="language-php">Schema::create('orders', function (Blueprint $table) {
+    $table->id();
+    $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+    $table->decimal('total_amount', 10, 2);
+    $table->string('status')->default('pending');
+    $table->timestamps();
+});</code></pre>
+                    </article>
+
+                    <article class="block fade-in">
+                        <h2>Module 6 - Validation + consistent errors</h2>
+                        <p>
+                            frontend كيتعذب ملي errors ماشي بنفس الشكل.
+                            هنا غادي نعتمدو format موحد: <code>message</code>, <code>errors</code>, <code>code</code>.
+                        </p>
+                        <pre><code class="language-json">{
+  "message": "Validation failed",
+  "code": "VALIDATION_ERROR",
+  "errors": {
+    "price": ["The price field is required."]
+  }
+}</code></pre>
+                    </article>
+
+                    <article class="block fade-in">
+                        <h2>Module 7 - Authentication + Authorization</h2>
+                        <p>
+                            Auth = شكون نتا. Authorization = شنو مسموح ليك تدير.
+                            هادو جوج حوايج مختلفين، وما خاصهمش يتخلطو. هنا كنخدمو بـ Sanctum tokens.
+                        </p>
+                        <pre><code class="language-php">if (!Auth::attempt($request->only('email', 'password'))) {
+    return response()->json([
+        'message' => 'Invalid credentials',
+        'code' => 'AUTH_FAILED'
+    ], 401);
+}
+
+$token = $request->user()->createToken('api-token')->plainTextToken;</code></pre>
+                    </article>
+
+                    <article class="block fade-in">
+                        <h2>Module 8 - Security hardening</h2>
+                        <ul>
+                            <li>حط throttle ف routes ديال login</li>
+                            <li>Validate و sanitize لأي input جاي من client</li>
+                            <li>استعمل policies باش تمنع الوصول لبيانات ماشي ديال المستخدم</li>
+                            <li>ما تبينش internal exceptions ف production</li>
+                        </ul>
+                        <div class="callout callout-error">غلطة شائعة: كتدير auth middleware وكتنسى authorization rules
+                            لكل resource.</div>
+                    </article>
+
+                    <article class="block fade-in">
+                        <h2>Module 9 - Queues + Events</h2>
+                        <p>
+                            ملي user كيدير order، ما توقفش request بإرسال الإيميل ولا analytics.
+                            dispatch jobs/events وخليهم يخدمو فالكواليس.
+                        </p>
+                        <pre><code class="language-php">OrderPlaced::dispatch($order);
+SendOrderReceipt::dispatch($order->id)->onQueue('emails');</code></pre>
+                        <p>النتيجة: response سريع + jobs قابلة لإعادة المحاولة إذا وقع فشل.</p>
+                    </article>
+
+                    <article class="block fade-in">
+                        <h2>Module 10 - Testing strategy b Pest</h2>
+                        <p>
+                            tests ماشي اختيار. tests هما العقد الحقيقي ديال API.
+                            خاصك على الأقل: auth tests، CRUD tests، order tests، validation tests.
+                        </p>
+                        <pre><code class="language-php">it('creates order when stock is enough', function () {
+    $user = User::factory()->create();
+    Sanctum::actingAs($user);
+
+    $product = Product::factory()->create(['stock' => 5]);
+
+    $response = $this->postJson('/api/v1/orders', [
+        'items' => [
+            ['product_id' => $product->id, 'qty' => 2]
+        ]
+    ]);
+
+    $response->assertStatus(201);
+});</code></pre>
+                    </article>
+
+                    <article class="block fade-in">
+                        <h2>Module 11 - API Documentation + Postman</h2>
+                        <p>
+                            Swagger كيوضح API للفريق كامل. Postman collection كتعطي flow جاهز للـ QA والـ frontend.
+                            كل endpoint خاصو examples ديال success و error.
+                        </p>
+                        <ol>
+                            <li>جدّد Swagger docs مع كل release</li>
+                            <li>قسم Postman environments (dev/staging)</li>
+                            <li>زيد onboarding note لأي developer جديد</li>
+                        </ol>
+                    </article>
+
+                    <article class="block fade-in">
+                        <h2>Module 12 - Final Delivery Checklist</h2>
+                        <ul>
+                            <li>جميع tests الأساسية green</li>
+                            <li>ما كاين لا debug code لا secrets hardcoded</li>
+                            <li>Global error handler كيغطي الأخطاء الغير متوقعة</li>
+                            <li>Rate limiting configured</li>
+                            <li>Swagger و Postman محدّثين</li>
+                            <li>README فيه run/deploy notes</li>
+                        </ul>
+                        <div class="callout callout-tip">نصيحة أستاذ: الجودة كتجي من الاستمرارية، ماشي من التعقيد
+                            الزائد.</div>
+                    </article>
+
+                    <article class="block fade-in">
+                        <h2>كيفاش تعرف راسك فهمتي مزيان؟ (Checkpoints)</h2>
+                        <ol>
+                            <li>تقدر تشرح lifecycle ديال request بلا notes.</li>
+                            <li>تقدر تبني CRUD endpoint كامل مع validation + test.</li>
+                            <li>تقدر تفرق بوضوح بين auth و authorization.</li>
+                            <li>تقدر تكتب error response format موحد وتلتزم به.</li>
+                            <li>تقدر توثق endpoint فSwagger مع example success/error.</li>
+                        </ol>
+                    </article>
+
+                    <article class="block fade-in">
+                        <h2>كيفاش تقرا هاد الكورس باش تستافد</h2>
+                        <ol>
+                            <li>قرا module بوحدو بتركيز ومن بعد طبق مباشرة.</li>
+                            <li>كتب نوتاتك بالدارجة: علاش درتي هاد القرار؟</li>
+                            <li>ما تساليش feature بلا tests.</li>
+                            <li>كل جوج modules دير mini refactor.</li>
+                            <li>فالأخير، عاود بنى feature من الصفر بلا ما تشوف الكود.</li>
+                        </ol>
+                    </article>
+
+                    <article class="block fade-in">
+                        <h2>مشروع التخرج (Final Assignment)</h2>
+                        <p>
+                            صاوب API feature جديدة بوحدك: "Coupons + Discount Rules".
+                            خاصك تدير migration، model، routes، controller/service، validation، tests، وتوثيق Swagger.
+                            إلا قدرت تساليها clean، راك وصلتي لمستوى مزيان بزاف.
+                        </p>
+                    </article>
+
+                    <article class="block fade-in">
+                        <h2>Chapters Zyada Mn Experience dyal Service</h2>
+                        <p>
+                            منين تكمل modules الأساسية، ما توقفش. دوز مباشرة لمرحلة الواقع:
+                            logs, monitoring, caching, incidents, team process, deploy.
+                            هاد chapters غادي تلقاهم مفصلين هنا: <a href="real-experience.html">Real Experience
+                                Chapters</a>.
+                        </p>
+                        <ul>
+                            <li>كيفاش تكشف المشكل بسرعة ملي API كتطيح</li>
+                            <li>كيفاش تمنع duplicate orders و race conditions</li>
+                            <li>كيفاش تدير rollout و rollback بلا panic</li>
+                        </ul>
+                    </article>
+
+                    <article class="block fade-in">
+                        <h2>خلاصة المسار</h2>
+                        <p>
+                            الهدف ديال هاد الكورس هو تولي فاهم backend بالمنطق: كتفهم المشكلة، كتصمم الحل،
+                            كتطبق بكود نظيف، وكتأكد الجودة بالتست والتوثيق. بهاد الطريقة، أي framework جديد
+                            تقدر تتعلمو بسهولة من بعد.
+                        </p>
+                    </article>
+
+                    <article class="block fade-in">
+                        <h2>Next Step Ba3d Had Course</h2>
+                        <ul>
+                            <li>زيد role/permission system (admin/customer)</li>
+                            <li>زيد payments sandbox integration</li>
+                            <li>خدم CI/CD بسيط باش tests يدوزو اوتوماتيكيا</li>
+                            <li>زيد analytics endpoint و dashboard صغير</li>
+                        </ul>
+                    </article>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="../assets/js/navigation.js"></script>
+    <script src="../assets/js/search.js"></script>
+    <script src="../assets/js/highlight.js"></script>
+</body>
+
+</html>
